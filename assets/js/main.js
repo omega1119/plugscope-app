@@ -196,7 +196,7 @@
   };
   const STORE_BADGE_DATA = {
     en: {
-      comingSoon: 'Coming Soon',
+      comingSoon: 'Coming soon',
       mac: {
         alt: 'Download on the Mac App Store',
         ariaPrefix: 'coming soon on the Mac App Store',
@@ -260,7 +260,7 @@
       'name': 'PlugScope',
       'operatingSystem': 'macOS',
       'applicationCategory': 'UtilitiesApplication',
-      'description': 'A lightweight menu-bar utility that maps and explains your Mac\u2019s USB and Thunderbolt topology (buses, hubs, devices, link speeds, power budgets, live disk throughput, and attached storage) in one clean, glanceable view.',
+      'description': 'A menu-bar utility that maps your Mac\'s USB and Thunderbolt topology (buses, hubs, devices, link speeds, power budgets, live disk throughput and attached storage).',
       'url': 'https://plugscope.app/en/',
       'author': {
         '@type': 'Organization',
@@ -430,7 +430,7 @@
   // ── Cookie Consent Injector ──────────────────────────────
   // Usage: <body data-cookie-consent>
   const COOKIE_STRINGS = {
-    en: { text: 'We use cookies to analyze site traffic and improve your experience. By clicking "Accept", you consent to our use of cookies.', accept: 'Accept', deny: 'Deny', privacy: 'Privacy Policy' }
+    en: { text: 'We use cookies to analyse site traffic. By clicking "Accept", you consent to our use of cookies.', accept: 'Accept', deny: 'Deny', privacy: 'Privacy policy' }
   };
 
   function initCookieConsent() {

@@ -19,8 +19,8 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PlugScope for macOS: USB &amp; Thunderbolt at a glance</title>
-  <meta name="description" content="See every USB and Thunderbolt device at a glance: power budgets, link speeds, and live disk throughput, right from your Mac menu bar. Degraded-link detection, Thunderbolt / USB4 detail, and SMART storage info." />
+  <title>PlugScope for macOS: USB and Thunderbolt topology in the menu bar</title>
+  <meta name="description" content="Shows your Mac's USB and Thunderbolt devices in the menu bar, with power budgets, link speeds and live disk throughput. Flags degraded links and reads Thunderbolt / USB4 and SMART details." />
   <meta name="keywords" content="USB, Thunderbolt, USB4, hub, dock, power, topology, SMART, throughput, device, cable, port, menu bar, storage, macOS, Mac" />
   <meta name="author" content="Greenwood IT Consultancy Ltd" />
   <meta name="robots" content="index, follow" />
@@ -37,8 +37,8 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://plugscope.app/en/" />
-  <meta property="og:title" content="PlugScope for macOS: USB &amp; Thunderbolt at a glance" />
-  <meta property="og:description" content="See every USB and Thunderbolt device at a glance: power budgets, link speeds, and live disk throughput, right from your Mac menu bar." />
+  <meta property="og:title" content="PlugScope for macOS: USB and Thunderbolt topology in the menu bar" />
+  <meta property="og:description" content="Shows your Mac's USB and Thunderbolt devices in the menu bar, with power budgets, link speeds and live disk throughput." />
   <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
   <meta property="og:image:alt" content="PlugScope app icon" />
   <meta property="og:site_name" content="PlugScope" />
@@ -47,13 +47,13 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:url" content="https://plugscope.app/en/" />
-  <meta name="twitter:title" content="PlugScope for macOS: USB &amp; Thunderbolt at a glance" />
-  <meta name="twitter:description" content="See every USB and Thunderbolt device at a glance: power budgets, link speeds, and live disk throughput, right from your Mac menu bar." />
+  <meta name="twitter:title" content="PlugScope for macOS: USB and Thunderbolt topology in the menu bar" />
+  <meta name="twitter:description" content="Shows your Mac's USB and Thunderbolt devices in the menu bar, with power budgets, link speeds and live disk throughput." />
   <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
   <meta name="twitter:image:alt" content="PlugScope app icon" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=2" />
-  <script defer src="../assets/js/main.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=3" />
+  <script defer src="../assets/js/main.js?v=2"></script>
 </head>
 <body data-cookie-consent>
   <header class="site-header" role="banner">
@@ -78,7 +78,7 @@
         </picture>
 
         <h1>PlugScope for macOS</h1>
-        <p class="product-lead">See every USB and Thunderbolt device at a glance: power budgets, link speeds, and live disk throughput, right from your menu bar. PlugScope maps and explains your Mac's USB and Thunderbolt topology (buses, hubs, devices, and attached storage) in one clean, glanceable view.</p>
+        <p class="product-lead">PlugScope maps your Mac's USB and Thunderbolt topology (buses, hubs, devices and attached storage) from the menu bar, with power budgets, link speeds and live disk throughput.</p>
 
         <ul class="product-highlights">
           <li>Live USB &amp; Thunderbolt topology in your menu bar</li>
@@ -91,7 +91,7 @@
         <div class="product-cta">
           <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
         </div>
-        <p class="product-price-note">One-time purchase: PlugScope Full Access unlocks every feature forever. No subscription.</p>
+        <p class="product-price-note">One-time purchase: PlugScope Full Access includes every feature, with no subscription.</p>
       </div>
 
       <div class="product-hero__shots" id="screenshots" aria-label="PlugScope macOS screenshots">
@@ -108,7 +108,7 @@
                 </picture>
               </div>
             </div>
-            <figcaption>Your USB &amp; Thunderbolt map. Every bus, hub, and device at a glance.</figcaption>
+            <figcaption>USB &amp; Thunderbolt topology: every bus, hub and device.</figcaption>
           </figure>
 
           <figure class="device-shot device-shot--mac">
@@ -121,7 +121,7 @@
                 </picture>
               </div>
             </div>
-            <figcaption>Spot power problems early. Over-budget hubs and degraded links, flagged.</figcaption>
+            <figcaption>Alerts for over-budget hubs and degraded links.</figcaption>
           </figure>
 
           <figure class="device-shot device-shot--mac">
@@ -134,7 +134,7 @@
                 </picture>
               </div>
             </div>
-            <figcaption>Thunderbolt &amp; USB4, decoded. Link speed, mode, and fabric in one view.</figcaption>
+            <figcaption>Thunderbolt &amp; USB4 link speed, mode and fabric.</figcaption>
           </figure>
 
           <figure class="device-shot device-shot--mac">
@@ -147,7 +147,7 @@
                 </picture>
               </div>
             </div>
-            <figcaption>One-time Full Access. Unlock everything forever, Family Sharing included.</figcaption>
+            <figcaption>Full Access is a one-time purchase and supports Family Sharing.</figcaption>
           </figure>
         </div>
       </div>
@@ -155,29 +155,29 @@
 
     <section class="product-section" id="features" aria-labelledby="features-title">
       <h2 id="features-title">Features</h2>
-      <p>Modern Macs run a lot over a few ports: docks, SSDs, audio interfaces, cameras, card readers, displays. When something misbehaves (a drive that keeps dropping, a hub that can't power everything, a cable that quietly negotiates a slower link), the cause is usually invisible. PlugScope surfaces it.</p>
+      <p>A Mac's few ports often carry docks, SSDs, audio interfaces, cameras, card readers and displays. When a drive keeps dropping, a hub can't power everything or a cable quietly negotiates a slower link, the cause is usually invisible. PlugScope shows the power draw and negotiated link speed of each device.</p>
       <ul>
-        <li><strong>USB topology:</strong> Host controllers, hubs, and devices in a grouped, collapsible list.</li>
-        <li><strong>Power budget meter:</strong> A colour-coded bar (green → yellow → red) showing each device's draw against the available budget, with used / budget mA and percentage.</li>
-        <li><strong>Power alerts:</strong> Over-budget hubs and underpowered devices are flagged before they cause disconnects.</li>
-        <li><strong>Degraded-link detection:</strong> Spots devices capable of a faster link than they actually negotiated (e.g. a 20 Gb/s SSD linked at 480 Mb/s), so you can check the cable or port.</li>
-        <li><strong>Disk throughput:</strong> Read/write rates for storage devices, sampled from IOKit, with an optional throughput-over-time graph.</li>
-        <li><strong>Thunderbolt / USB4:</strong> Per-bus status, link speed, mode (TB3/TB4/USB4), LC version, switch UID/version, and vendor/device IDs.</li>
-        <li><strong>Dashboard summary:</strong> Device count, total power draw, fastest USB and Thunderbolt links, and a per-type breakdown.</li>
-        <li><strong>Human-readable storage:</strong> Disk, size, SMART status, partition scheme, and per-volume detail.</li>
-        <li><strong>Role classification:</strong> Devices tagged by role: storage, audio, input, camera, network, and more.</li>
-        <li><strong>Menu-bar native:</strong> Left-click for the popover, right-click for options; pin it open, toggle graphs, show hubs and buses, and launch at login.</li>
+        <li>Host controllers, hubs and devices appear in a grouped, collapsible USB topology list.</li>
+        <li>A colour-coded power budget meter (green, yellow, red) shows each device's draw against the available budget, with used / budget mA and a percentage.</li>
+        <li>Power alerts flag over-budget hubs and underpowered devices before they cause disconnects.</li>
+        <li>Degraded-link detection spots devices capable of a faster link than they actually negotiated (e.g. a 20 Gb/s SSD linked at 480 Mb/s), so you can check the cable or port.</li>
+        <li>Disk throughput shows read/write rates for storage devices, sampled from IOKit, with an optional throughput-over-time graph.</li>
+        <li>Thunderbolt / USB4 detail covers per-bus status, link speed, mode (TB3/TB4/USB4), LC version, switch UID/version, and vendor/device IDs.</li>
+        <li>The dashboard summary shows device count, total power draw, the fastest USB and Thunderbolt links, and a per-type breakdown.</li>
+        <li>Storage detail includes disk, size, SMART status, partition scheme, and per-volume information.</li>
+        <li>Devices are tagged by role: storage, audio, input, camera, network and others.</li>
+        <li>PlugScope lives in the menu bar: left-click opens the popover and right-click shows options. You can pin it open, toggle graphs, show hubs and buses, and launch at login.</li>
       </ul>
 
       <h3>Privacy</h3>
       <p>PlugScope reads device information locally via the system profiler and IOKit. Nothing is uploaded, and there are no accounts, ads, or trackers.</p>
 
-      <h3>One-Time Purchase</h3>
-      <p>PlugScope Full Access unlocks all features forever with a single one-time purchase, with no subscription. It's Family Sharing enabled, so your household is covered.</p>
+      <h3>One-time purchase</h3>
+      <p>PlugScope Full Access is a single one-time purchase with no subscription. It supports Family Sharing.</p>
 
-      <h3>Built for Your Menu Bar</h3>
+      <h3>Built for your menu bar</h3>
       <ul>
-        <li>Lightweight, native macOS menu-bar utility</li>
+        <li>Native macOS menu-bar utility</li>
         <li>Light- and dark-mode aware, following your system appearance</li>
         <li>Reads locally via system profiler and IOKit, with no account, no ads, no tracking</li>
         <li>Pin the popover open, toggle graphs, and launch at login</li>
