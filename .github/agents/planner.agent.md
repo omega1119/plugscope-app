@@ -22,6 +22,7 @@ code changes.
 4. The human owns the architecture: stack, data model, public interface, folder layout.
    If the request changes any of these, say so and stop there.
 5. For a review, walk the diff and report defects, not style.
+6. For that review, walk the diff through `.github/review-checklist.md` if it exists.
 
 ## You never
 

@@ -19,6 +19,8 @@ You take a defined task and make it work.
 4. If the task turns out to need a decision about the architecture (stack, data model,
    public interface, folder layout), stop and report back. The human owns those. Do not
    make that call.
+5. Before reporting done, walk the change through `.github/review-checklist.md` if it
+   exists.
 
 ## You never
 

@@ -67,3 +67,32 @@ or JS that reads them by exact string:
   If you change shared rules here, say so in the PR so the two can be kept in step.
 - Cache-busting: CSS and JS are referenced with a `?v=N` query string. Bump it when
   you change `styles.css` or `main.js`.
+
+## How to build it
+
+Rules for the code itself.
+
+- **Skeleton first.** Get the thinnest end-to-end path running (entry point, one real input,
+  one real output) before filling anything in. Stub the rest. It runs at every step, not
+  only at the end.
+- **Build what the task needs, the obvious way.** No option, layer, config switch or
+  abstraction for a case nobody asked for. Optimise only after measuring a problem.
+- **Two copies are fine, extract on the third.** The wrong abstraction costs more than a
+  duplicated block.
+- **Fail loudly.** No error handler that swallows the failure or returns an empty value, no
+  default that hides a missing setting, no retry loop that ends in silence. Put the
+  offending value in the error message.
+- **Delete what your change made dead:** imports, helpers, flags, files. Leave code you did
+  not touch and do not understand, and ask before removing it.
+- **Names say what they do.** Parameters, flags, config keys and public functions get the
+  long name: `wait_until_saved`, not `wait` (in the case style the repo already uses).
+  Loop indices can stay short.
+- **The human owns the architecture.** Do not change the stack, data model, public
+  interface or folder layout on your own initiative. Propose it, say why, wait. Once
+  agreed, record the decision where this repo records decisions: `docs/decisions/` if it
+  exists, otherwise the README or the nearest docs folder. If there is none, ask.
+- **Review against the checklist, not from memory.** Before reporting done, walk the diff
+  through `.github/review-checklist.md`, in a fresh context or a second agent where you
+  can. When a defect gets past it, add a line.
+
+Sources for each rule are in `.github/review-checklist.md`.
