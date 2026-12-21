@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pa" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS ਲਈ PlugScope: ਮੀਨੂ ਬਾਰ ਵਿੱਚ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ</title>
+  <meta name="description" content="ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਤੁਹਾਡੇ Mac ਦੇ USB ਅਤੇ Thunderbolt ਡਿਵਾਈਸ ਦਿਖਾਉਂਦਾ ਹੈ, ਨਾਲ ਪਾਵਰ ਬਜਟ, ਲਿੰਕ ਸਪੀਡ, ਸਾਂਝੀ ਹੱਬ ਬੈਂਡਵਿਡਥ ਅਤੇ ਲਾਈਵ ਡਿਸਕ ਥਰੂਪੁੱਟ। ਘੱਟ ਸਪੀਡ ਵਾਲੇ ਲਿੰਕ ਅਤੇ ਵਾਰ-ਵਾਰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਵਾਲੇ ਡਿਵਾਈਸ ਚਿੰਨ੍ਹਿਤ ਕਰਦਾ ਹੈ।" />
+  <meta name="keywords" content="SSD, USB4, hub, dock, cable, speed, ਕੇਬਲ, ਹੱਬ, ਸਪੀਡ, power, drive, ਪਾਵਰ, Mac, port" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/pa/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/pa/" />
+  <meta property="og:title" content="macOS ਲਈ PlugScope: ਮੀਨੂ ਬਾਰ ਵਿੱਚ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ" />
+  <meta property="og:description" content="ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਤੁਹਾਡੇ Mac ਦੇ USB ਅਤੇ Thunderbolt ਡਿਵਾਈਸ ਦਿਖਾਉਂਦਾ ਹੈ, ਨਾਲ ਪਾਵਰ ਬਜਟ, ਲਿੰਕ ਸਪੀਡ ਅਤੇ ਲਾਈਵ ਡਿਸਕ ਥਰੂਪੁੱਟ।" />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope ਐਪ ਦਾ ਆਈਕਨ" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="pa_IN" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/pa/" />
+  <meta name="twitter:title" content="macOS ਲਈ PlugScope: ਮੀਨੂ ਬਾਰ ਵਿੱਚ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ" />
+  <meta name="twitter:description" content="ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਤੁਹਾਡੇ Mac ਦੇ USB ਅਤੇ Thunderbolt ਡਿਵਾਈਸ ਦਿਖਾਉਂਦਾ ਹੈ, ਨਾਲ ਪਾਵਰ ਬਜਟ, ਲਿੰਕ ਸਪੀਡ ਅਤੇ ਲਾਈਵ ਡਿਸਕ ਥਰੂਪੁੱਟ।" />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope ਐਪ ਦਾ ਆਈਕਨ" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope ਹੋਮ">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="ਮੁੱਖ">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">ਮੀਨੂ</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"./","sv":"../sv/"}' data-active-lang="pa"></div>
+      <button class="theme-toggle" aria-label="ਥੀਮ ਬਦਲੋ" title="ਥੀਮ ਬਦਲੋ"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope ਐਪ ਦਾ ਆਈਕਨ" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>macOS ਲਈ PlugScope</h1>
+        <p class="product-lead">PlugScope ਮੀਨੂ ਬਾਰ ਤੋਂ ਤੁਹਾਡੇ Mac ਦੀ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ (ਬੱਸ, ਹੱਬ, ਡਿਵਾਈਸ ਅਤੇ ਜੁੜੀ ਸਟੋਰੇਜ) ਦਿਖਾਉਂਦਾ ਹੈ, ਨਾਲ ਪਾਵਰ ਬਜਟ, ਲਿੰਕ ਸਪੀਡ ਅਤੇ ਲਾਈਵ ਡਿਸਕ ਥਰੂਪੁੱਟ।</p>
+
+        <ul class="product-highlights">
+          <li>ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਲਾਈਵ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ</li>
+          <li>ਰੰਗ-ਕੋਡ ਵਾਲੇ ਪਾਵਰ ਬਜਟ ਮੀਟਰ ਅਤੇ ਬਜਟ ਤੋਂ ਵੱਧ ਹੋਣ ਉੱਤੇ ਚੇਤਾਵਨੀਆਂ</li>
+          <li>ਕਮਜ਼ੋਰ ਕੇਬਲ ਅਤੇ ਪੋਰਟ ਕਾਰਨ ਘੱਟ ਸਪੀਡ ਵਾਲੇ ਲਿੰਕ ਦੀ ਪਛਾਣ</li>
+          <li>ਡਿਸਕਨੈਕਟ ਦੀ ਜਾਂਚ: ਕਨੈਕਟ, ਡਿਸਕਨੈਕਟ ਅਤੇ ਲਿੰਕ ਬਦਲਣ ਦਾ ਇਤਿਹਾਸ, ਅਤੇ ਵਾਰ-ਵਾਰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਵਾਲੇ ਡਿਵਾਈਸ ਲਈ ਚੇਤਾਵਨੀ</li>
+          <li>ਹਰ ਹੱਬ ਪਿੱਛੇ ਲੱਗੇ ਡਿਵਾਈਸਾਂ ਲਈ ਸਾਂਝੀ ਹੱਬ ਬੈਂਡਵਿਡਥ</li>
+          <li>ਵਿਕਲਪਿਕ ਸਮੇਂ-ਅਨੁਸਾਰ ਗ੍ਰਾਫ਼ ਦੇ ਨਾਲ ਡਿਸਕ ਰੀਡ/ਰਾਈਟ ਥਰੂਪੁੱਟ</li>
+          <li>Thunderbolt / USB4 ਬੱਸ, ਮੋਡ ਅਤੇ ਲਿੰਕ ਸਪੀਡ ਦੇ ਵੇਰਵੇ</li>
+          <li>22 ਭਾਸ਼ਾਵਾਂ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਅਰਬੀ ਵੀ ਸ਼ਾਮਲ ਹੈ, ਜੋ ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">7 ਦਿਨ ਮੁਫ਼ਤ, ਫਿਰ ਇੱਕ ਵਾਰ ਦੀ ਖਰੀਦ: PlugScope ਪੂਰੀ ਪਹੁੰਚ ਵਿੱਚ ਸਾਰੇ ਫੀਚਰ ਸ਼ਾਮਲ ਹਨ, ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ।</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="macOS ਉੱਤੇ PlugScope ਦੇ ਸਕ੍ਰੀਨਸ਼ਾਟ">
+        <h2 class="product-shot-title">ਸਕ੍ਰੀਨਸ਼ਾਟ</h2>
+        <p class="product-shot-lead">ਇਸ ਵਿੱਚ ਹਲਕੇ ਅਤੇ ਗੂੜ੍ਹੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਹਨ ਜੋ ਵੈੱਬਸਾਈਟ ਦੇ ਥੀਮ ਨੂੰ ਫ਼ਾਲੋ ਕਰਦੇ ਹਨ।</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS ਸਕ੍ਰੀਨਸ਼ਾਟ">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pa/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pa/plugscope-overview-light.webp" alt="macOS ਉੱਤੇ USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ ਦਾ ਸੰਖੇਪ" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB ਅਤੇ Thunderbolt ਟੋਪੋਲੋਜੀ: ਹਰ ਬੱਸ, ਹੱਬ ਅਤੇ ਡਿਵਾਈਸ।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS ਸਕ੍ਰੀਨਸ਼ਾਟ">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pa/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pa/plugscope-alerts-light.webp" alt="macOS ਉੱਤੇ ਪਾਵਰ ਅਤੇ ਲਿੰਕ ਚੇਤਾਵਨੀਆਂ" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>ਬਜਟ ਤੋਂ ਵੱਧ ਵਾਲੇ ਹੱਬ ਅਤੇ ਘੱਟ ਸਪੀਡ ਵਾਲੇ ਲਿੰਕਾਂ ਦੀਆਂ ਚੇਤਾਵਨੀਆਂ।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS ਸਕ੍ਰੀਨਸ਼ਾਟ">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pa/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pa/plugscope-thunderbolt-light.webp" alt="macOS ਉੱਤੇ Thunderbolt ਅਤੇ USB4 ਬੱਸ ਦੇ ਵੇਰਵੇ" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt ਅਤੇ USB4 ਦੀ ਲਿੰਕ ਸਪੀਡ, ਮੋਡ ਅਤੇ ਫੈਬਰਿਕ।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS ਸਕ੍ਰੀਨਸ਼ਾਟ">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pa/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pa/plugscope-history-light.webp" alt="macOS ਉੱਤੇ ਕਨੈਕਟ ਹੋਣ, ਡਿਸਕਨੈਕਟ ਹੋਣ ਅਤੇ ਲਿੰਕ ਬਦਲਣ ਦਾ ਇਤਿਹਾਸ" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>ਕਨੈਕਟ, ਡਿਸਕਨੈਕਟ ਅਤੇ ਲਿੰਕ ਬਦਲਾਅ, ਹਰੇਕ ਦਾ ਸਮਾਂ।</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">ਫੀਚਰ</h2>
+      <p>ਅੱਜਕੱਲ੍ਹ ਦੇ Mac ਕੁਝ ਹੀ ਪੋਰਟਾਂ ਉੱਤੇ ਬਹੁਤ ਕੁਝ ਚਲਾਉਂਦੇ ਹਨ: ਡੌਕ, SSD, ਆਡੀਓ ਇੰਟਰਫੇਸ, ਕੈਮਰੇ, ਕਾਰਡ ਰੀਡਰ, ਡਿਸਪਲੇ। ਜਦੋਂ ਕੋਈ ਡ੍ਰਾਈਵ ਵਾਰ-ਵਾਰ ਡਿਸਕਨੈਕਟ ਹੋ ਜਾਂਦੀ ਹੈ, ਕੋਈ ਹੱਬ ਹਰ ਚੀਜ਼ ਨੂੰ ਪਾਵਰ ਨਹੀਂ ਦੇ ਸਕਦਾ, ਜਾਂ ਕੋਈ ਕੇਬਲ ਚੁੱਪਚਾਪ ਹੌਲੀ ਲਿੰਕ ਤੈਅ ਕਰ ਲੈਂਦੀ ਹੈ, ਤਾਂ ਕਾਰਨ ਆਮ ਤੌਰ ਉੱਤੇ ਦਿਖਾਈ ਨਹੀਂ ਦਿੰਦਾ। PlugScope ਹਰ ਡਿਵਾਈਸ ਦੀ ਪਾਵਰ ਖਪਤ ਅਤੇ ਤੈਅ ਕੀਤੀ ਲਿੰਕ ਸਪੀਡ ਦਿਖਾਉਂਦਾ ਹੈ।</p>
+      <ul>
+        <li>ਹੋਸਟ ਕੰਟਰੋਲਰ, ਹੱਬ ਅਤੇ ਡਿਵਾਈਸ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੀ ਅਤੇ ਸਮੇਟੀ ਜਾ ਸਕਣ ਵਾਲੀ USB ਟੋਪੋਲੋਜੀ ਸੂਚੀ ਵਿੱਚ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।</li>
+        <li>ਰੰਗ-ਕੋਡ ਵਾਲਾ ਪਾਵਰ ਬਜਟ ਮੀਟਰ (ਹਰਾ, ਪੀਲਾ-ਸੰਤਰੀ, ਲਾਲ) ਹਰ ਡਿਵਾਈਸ ਦੀ ਪਾਵਰ ਖਪਤ ਨੂੰ ਉਪਲਬਧ ਬਜਟ ਦੇ ਮੁਕਾਬਲੇ ਦਿਖਾਉਂਦਾ ਹੈ, ਵਰਤੀ ਗਈ / ਬਜਟ mA ਅਤੇ ਪ੍ਰਤੀਸ਼ਤ ਸਮੇਤ।</li>
+        <li>ਪਾਵਰ ਚੇਤਾਵਨੀਆਂ ਬਜਟ ਤੋਂ ਵੱਧ ਵਾਲੇ ਹੱਬ ਅਤੇ ਘੱਟ ਪਾਵਰ ਵਾਲੇ ਡਿਵਾਈਸ ਨੂੰ ਡਿਸਕਨੈਕਟ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਚਿੰਨ੍ਹਿਤ ਕਰਦੀਆਂ ਹਨ।</li>
+        <li>ਘੱਟ ਸਪੀਡ ਵਾਲੇ ਲਿੰਕ ਦੀ ਪਛਾਣ ਉਸ USB ਡਿਵਾਈਸ ਨੂੰ ਫੜਦੀ ਹੈ ਜੋ ਆਪਣੀ ਸਮਰੱਥਾ ਤੋਂ ਘੱਟ ਸਪੀਡ ਉੱਤੇ ਲਿੰਕ ਹੋਇਆ ਹੈ (ਜਿਵੇਂ 20 Gb/s ਵਾਲੀ SSD ਦਾ 480 Mb/s ਉੱਤੇ ਲਿੰਕ ਹੋਣਾ) ਅਤੇ ਉਸ Thunderbolt 3 ਜਾਂ 4 ਡਿਵਾਈਸ ਨੂੰ ਵੀ ਜੋ 40 Gb/s ਤੋਂ ਘੱਟ ਉੱਤੇ ਲਿੰਕ ਹੋਇਆ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਕੇਬਲ ਜਾਂ ਪੋਰਟ ਦੀ ਜਾਂਚ ਕਰ ਸਕੋ। ਹੌਲੀ USB ਡਿਵਾਈਸ ਲਗਾਉਣ ਉੱਤੇ ਸੂਚਨਾ ਆਉਂਦੀ ਹੈ।</li>
+        <li>ਡਿਸਕਨੈਕਟ ਦੀ ਜਾਂਚ ਕਨੈਕਟ, ਡਿਸਕਨੈਕਟ ਅਤੇ ਲਿੰਕ ਬਦਲਣ ਦਾ ਇਤਿਹਾਸ ਰੱਖਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਦਰਜ ਹੁੰਦਾ ਹੈ ਕਿ ਤਬਦੀਲੀ Mac ਦੇ ਵੇਕ ਹੋਣ ਤੋਂ ਬਾਅਦ ਦੇਖੀ ਗਈ ਜਾਂ ਸਲੀਪ ਦੌਰਾਨ। ਜੋ ਡਿਵਾਈਸ ਇੱਕ ਘੰਟੇ ਵਿੱਚ ਤਿੰਨ ਜਾਂ ਵੱਧ ਵਾਰ ਡਿਸਕਨੈਕਟ ਹੋਵੇ, ਉਸ ਦੇ ਕਾਰਡ ਉੱਤੇ ਚੇਤਾਵਨੀ ਆਉਂਦੀ ਹੈ ਅਤੇ ਸੂਚਨਾ ਮਿਲਦੀ ਹੈ।</li>
+        <li>ਸਾਂਝੀ ਹੱਬ ਬੈਂਡਵਿਡਥ ਹੱਬ ਪਿੱਛੇ ਲੱਗੇ ਡਿਵਾਈਸਾਂ ਲਈ ਉਹ ਹੱਬ ਲਿੰਕ ਦਿਖਾਉਂਦੀ ਹੈ ਜੋ ਉਹ ਸਾਂਝਾ ਕਰਦੇ ਹਨ ਅਤੇ ਕਿੰਨੇ ਹੋਰ ਡਿਵਾਈਸ ਉਸ ਨੂੰ ਵਰਤਦੇ ਹਨ, ਅਤੇ ਜਦੋਂ ਡਿਸਕ ਗਤੀਵਿਧੀ ਉਸ ਦਾ ਵੱਡਾ ਹਿੱਸਾ ਭਰ ਦੇਵੇ ਤਾਂ ਚੇਤਾਵਨੀ ਦਿੰਦੀ ਹੈ।</li>
+        <li>ਡਿਸਕ ਥਰੂਪੁੱਟ ਸਟੋਰੇਜ ਡਿਵਾਈਸਾਂ ਲਈ ਰੀਡ/ਰਾਈਟ ਰੇਟ ਦਿਖਾਉਂਦਾ ਹੈ, IOKit ਤੋਂ ਸੈਂਪਲ ਕੀਤੇ ਗਏ, ਅਤੇ ਸਮੇਂ ਦੇ ਨਾਲ ਥਰੂਪੁੱਟ ਦਾ ਵਿਕਲਪਿਕ ਗ੍ਰਾਫ਼।</li>
+        <li>Thunderbolt / USB4 ਦੇ ਵੇਰਵਿਆਂ ਵਿੱਚ ਹਰ ਬੱਸ ਦੀ ਸਥਿਤੀ, ਲਿੰਕ ਸਪੀਡ, ਮੋਡ (TB3/TB4/USB4), LC ਵਰਜ਼ਨ, ਸਵਿੱਚ UID/ਵਰਜ਼ਨ, ਅਤੇ ਵੇਂਡਰ/ਡਿਵਾਈਸ ID ਸ਼ਾਮਲ ਹਨ।</li>
+        <li>ਡੈਸ਼ਬੋਰਡ ਸਾਰ ਵਿੱਚ ਡਿਵਾਈਸਾਂ ਦੀ ਗਿਣਤੀ, ਕੁੱਲ ਪਾਵਰ ਖਪਤ, ਸਭ ਤੋਂ ਤੇਜ਼ USB ਅਤੇ Thunderbolt ਲਿੰਕ, ਅਤੇ ਕਿਸਮ ਅਨੁਸਾਰ ਵੰਡ ਦਿਖਦੀ ਹੈ।</li>
+        <li>ਸਟੋਰੇਜ ਦੇ ਵੇਰਵਿਆਂ ਵਿੱਚ ਡਿਸਕ, ਆਕਾਰ, SMART ਸਥਿਤੀ, ਪਾਰਟੀਸ਼ਨ ਸਕੀਮ, ਅਤੇ ਹਰ ਵਾਲੀਅਮ ਦੀ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਹੈ।</li>
+        <li>ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਭੂਮਿਕਾ ਦਾ ਟੈਗ ਲੱਗਦਾ ਹੈ: ਡ੍ਰਾਈਵ, ਆਡੀਓ, ਇਨਪੁੱਟ, ਕੈਮਰਾ, ਨੈੱਟਵਰਕ, ਅਤੇ ਹੋਰ।</li>
+        <li>PlugScope ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ: ਖੱਬਾ ਕਲਿੱਕ ਪੌਪਓਵਰ ਖੋਲ੍ਹਦਾ ਹੈ ਅਤੇ ਸੱਜਾ ਕਲਿੱਕ ਵਿਕਲਪ ਦਿਖਾਉਂਦਾ ਹੈ। ਤੁਸੀਂ ਇਸ ਨੂੰ ਖੁੱਲ੍ਹਾ ਪਿੰਨ ਕਰ ਸਕਦੇ ਹੋ, ਗ੍ਰਾਫ਼ ਚਾਲੂ/ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ, ਹੱਬ ਅਤੇ ਬੱਸ ਦਿਖਾ ਸਕਦੇ ਹੋ, ਆਈਕਨ ਉੱਤੇ ਵਿਕਲਪਿਕ ਸੰਤਰੀ ਜਾਂ ਲਾਲ ਸਥਿਤੀ ਬਿੰਦੀ ਜੋੜ ਸਕਦੇ ਹੋ, ਅਤੇ ਲੌਗਇਨ ਸਮੇਂ ਚਲਾ ਸਕਦੇ ਹੋ।</li>
+        <li>ਸੱਜੇ ਕਲਿੱਕ ਮੀਨੂ ਵਿੱਚ ਰਿਪੋਰਟ ਐਕਸਪੋਰਟ ਕਰੋ ਟੋਪੋਲੋਜੀ, ਪਾਵਰ, ਘੱਟ ਸਪੀਡ ਵਾਲੇ ਲਿੰਕ ਅਤੇ ਹਾਲੀਆ ਇਤਿਹਾਸ ਦਾ ਸਨੈਪਸ਼ਾਟ JSON ਜਾਂ Markdown ਵਿੱਚ ਸੰਭਾਲਦਾ ਹੈ।</li>
+        <li>PlugScope 22 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਉਪਲਬਧ ਹੈ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਅਰਬੀ ਵੀ ਸ਼ਾਮਲ ਹੈ, ਜੋ ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ।</li>
+      </ul>
+
+      <h3>ਪਰਦੇਦਾਰੀ</h3>
+      <p>PlugScope ਡਿਵਾਈਸ ਦੀ ਜਾਣਕਾਰੀ system_profiler ਅਤੇ IOKit ਰਾਹੀਂ ਸਥਾਨਕ ਤੌਰ ਉੱਤੇ ਪੜ੍ਹਦਾ ਹੈ। ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ, ਅਤੇ ਕੋਈ ਖਾਤੇ, ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਟਰੈਕਰ ਨਹੀਂ ਹਨ।</p>
+
+      <h3>ਇੱਕ ਵਾਰ ਦੀ ਖਰੀਦ</h3>
+      <p>PlugScope ਪੂਰੀ ਪਹੁੰਚ ਇੱਕ ਵਾਰ ਦੀ ਖਰੀਦ ਹੈ, ਕੋਈ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ। ਇਹ Family Sharing ਨੂੰ ਸਪੋਰਟ ਕਰਦੀ ਹੈ।</p>
+
+      <h3>ਮੀਨੂ ਬਾਰ ਲਈ ਬਣਿਆ</h3>
+      <ul>
+        <li>macOS ਦੀ ਨੇਟਿਵ ਮੀਨੂ ਬਾਰ ਯੂਟਿਲਿਟੀ</li>
+        <li>ਸਿਸਟਮ ਦੀ ਦਿੱਖ ਅਨੁਸਾਰ ਹਲਕੇ ਅਤੇ ਗੂੜ੍ਹੇ ਮੋਡ ਵਿੱਚ ਢਲ ਜਾਂਦਾ ਹੈ</li>
+        <li>system_profiler ਅਤੇ IOKit ਰਾਹੀਂ ਸਥਾਨਕ ਤੌਰ ਉੱਤੇ ਪੜ੍ਹਦਾ ਹੈ, ਕੋਈ ਖਾਤਾ, ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਟਰੈਕਿੰਗ ਨਹੀਂ</li>
+        <li>ਪੌਪਓਵਰ ਨੂੰ ਖੁੱਲ੍ਹਾ ਪਿੰਨ ਕਰੋ, ਗ੍ਰਾਫ਼ ਚਾਲੂ/ਬੰਦ ਕਰੋ, ਅਤੇ ਲੌਗਇਨ ਸਮੇਂ ਚਲਾਓ</li>
+      </ul>
+      <p><small>ਨੋਟ: macOS USB/Thunderbolt ਟ੍ਰੈਫ਼ਿਕ ਲਈ ਹਰ ਡਿਵਾਈਸ ਦੇ ਬਾਈਟ ਕਾਊਂਟਰ ਉਪਲਬਧ ਨਹੀਂ ਕਰਵਾਉਂਦਾ, ਇਸ ਲਈ ਥਰੂਪੁੱਟ ਅਤੇ ਹੱਬ ਬੈਂਡਵਿਡਥ ਦੇ ਅੰਕੜੇ ਡਿਸਕ ਰੀਡ/ਰਾਈਟ ਗਤੀਵਿਧੀ ਨੂੰ ਦਰਸਾਉਂਦੇ ਹਨ, ਬੱਸ ਦੇ ਕੱਚੇ ਟ੍ਰੈਫ਼ਿਕ ਨੂੰ ਨਹੀਂ।</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">ਸਹਾਇਤਾ</h2>
+      <p>ਮਦਦ, ਬੱਗ ਰਿਪੋਰਟ ਜਾਂ ਖਰੀਦ ਬਾਰੇ ਸਵਾਲਾਂ ਲਈ ਸਾਨੂੰ ਈਮੇਲ ਕਰੋ: <a href="#" data-email="contact|gitc.digital">ਈਮੇਲ ਦਿਖਾਓ</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

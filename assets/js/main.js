@@ -6,8 +6,9 @@
   const yearEl = document.getElementById('year');
 
   // ── Language Helper ─────────────────────────────────────
-  // Returns the full lowercase lang code from <html lang>, e.g. 'en'.
-  // Additional languages can be added to the dictionaries below later.
+  // Returns the full lowercase lang code from <html lang>, e.g. 'pt-br', 'zh-hans'.
+  // Use resolveLang() for dict lookups that have full-code keys; it falls back to
+  // the base code and then to 'en'.
   function getPageLang() {
     return (root.getAttribute('lang') || 'en').toLowerCase();
   }
@@ -20,13 +21,43 @@
 
   // ── Language Dropdown Injector ──────────────────────────────
   // Usage: <div class="language-selector"
-  //             data-languages='{"en":"./"}'
+  //             data-languages='{"en":"./","de":"../de/"}'
   //             data-active-lang="en"></div>
+  // Each value is the same page in that language, as a path relative to the
+  // current page (index pages use "../de/", the privacy page "../de/privacy.html").
   const LANG_NAMES = {
     en:'English', de:'Deutsch', es:'Español', fr:'Français',
     pl:'Polski', ja:'日本語', ko:'한국어', pt:'Português',
     'pt-br':'Português (Brasil)', 'pt-pt':'Português (Portugal)',
-    'zh-hans':'简体中文', 'zh-hant':'繁體中文'
+    'zh-hans':'简体中文', 'zh-hant':'繁體中文',
+    it:'Italiano', sv:'Svenska', da:'Dansk', fi:'Suomi', no:'Norsk',
+    ar:'العربية', bn:'বাংলা', el:'Ελληνικά', hi:'हिन्दी',
+    id:'Bahasa Indonesia', pa:'ਪੰਜਾਬੀ'
+  };
+  // Labels for the language button and the screenshot lightbox close button.
+  const UI_STRINGS = {
+    en: { changeLanguage: 'Change language', close: 'Close' },
+    de: { changeLanguage: 'Sprache ändern', close: 'Schließen' },
+    es: { changeLanguage: 'Cambiar idioma', close: 'Cerrar' },
+    fr: { changeLanguage: 'Changer de langue', close: 'Fermer' },
+    pl: { changeLanguage: 'Zmień język', close: 'Zamknij' },
+    ja: { changeLanguage: '言語を変更', close: '閉じる' },
+    ko: { changeLanguage: '언어 변경', close: '닫기' },
+    'pt-br': { changeLanguage: 'Alterar idioma', close: 'Fechar' },
+    'pt-pt': { changeLanguage: 'Alterar idioma', close: 'Fechar' },
+    'zh-hans': { changeLanguage: '更改语言', close: '关闭' },
+    'zh-hant': { changeLanguage: '變更語言', close: '關閉' },
+    ar: { changeLanguage: 'تغيير اللغة', close: 'إغلاق' },
+    bn: { changeLanguage: 'ভাষা বদলান', close: 'বন্ধ করুন' },
+    da: { changeLanguage: 'Skift sprog', close: 'Luk' },
+    el: { changeLanguage: 'Αλλαγή γλώσσας', close: 'Κλείσιμο' },
+    fi: { changeLanguage: 'Vaihda kieli', close: 'Sulje' },
+    hi: { changeLanguage: 'भाषा बदलें', close: 'बंद करें' },
+    id: { changeLanguage: 'Ganti bahasa', close: 'Tutup' },
+    it: { changeLanguage: 'Cambia lingua', close: 'Chiudi' },
+    no: { changeLanguage: 'Bytt språk', close: 'Lukk' },
+    pa: { changeLanguage: 'ਭਾਸ਼ਾ ਬਦਲੋ', close: 'ਬੰਦ ਕਰੋ' },
+    sv: { changeLanguage: 'Byt språk', close: 'Stäng' }
   };
   const GLOBE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M2 16c0 7.72 6.28 14 14 14s14-6.28 14-14S23.72 2 16 2S2 8.28 2 16m2.041-1c.15-1.81.703-3.506 1.568-5h3.55a16 16 0 0 0-1.128 5zm5.994 0a14 14 0 0 1 1.31-5H15v5zM15 17h-4.965a14 14 0 0 0 1.31 5H15zm0 7h-2.494A14 14 0 0 0 15 26.73zm4.005 3.62A12 12 0 0 0 24.94 24h-3.074a16 16 0 0 1-2.86 3.62M22.84 22h3.55v.002A11.9 11.9 0 0 0 27.959 17h-3.99a16 16 0 0 1-1.13 5m-.875-5a14 14 0 0 1-1.31 5H17v-5zm2.004-2h3.99a11.9 11.9 0 0 0-1.569-5.002V10h-3.55a16 16 0 0 1 1.13 5m-3.315-5a14 14 0 0 1 1.31 5H17v-5zm1.212-2h3.073a12 12 0 0 0-5.926-3.618A16 16 0 0 1 21.865 8M17 5.27V8h2.494A14 14 0 0 0 17 5.27m-2 0A14 14 0 0 0 12.506 8H15zM17 24v2.73A14 14 0 0 0 19.494 24zM5.609 22h3.554a16 16 0 0 1-1.132-5H4.04c.15 1.81.703 3.506 1.568 5M13 27.621A16 16 0 0 1 10.14 24H7.06a12 12 0 0 0 5.941 3.621M10.134 8a16 16 0 0 1 2.853-3.617A12 12 0 0 0 7.061 8z" clip-rule="evenodd"/></svg>';
 
@@ -40,10 +71,11 @@
       // Hide the selector entirely when only one language is available.
       if (keys.length < 2) { el.style.display = 'none'; return; }
 
+      const ui = UI_STRINGS[resolveLang(UI_STRINGS)] || UI_STRINGS.en;
       const btn = document.createElement('button');
       btn.className = 'language-btn';
-      btn.setAttribute('aria-label', 'Change language');
-      btn.setAttribute('title', 'Change language');
+      btn.setAttribute('aria-label', ui.changeLanguage);
+      btn.setAttribute('title', ui.changeLanguage);
       btn.innerHTML = GLOBE_SVG;
 
       const dropdown = document.createElement('div');
@@ -54,7 +86,10 @@
         a.setAttribute('href', langs[code]);
         a.setAttribute('lang', code);
         a.textContent = LANG_NAMES[code] || code;
-        if (code === activeLang) a.classList.add('active');
+        if (code === activeLang) {
+          a.classList.add('active');
+          a.setAttribute('aria-current', 'true');
+        }
         dropdown.appendChild(a);
       });
 
@@ -71,7 +106,28 @@
   // "full" = copyright + Privacy link (index pages)
   // "simple" = copyright only (privacy page)
   const FOOTER_STRINGS = {
-    en: { privacy: 'Privacy' }
+    en: { privacy: 'Privacy' },
+    de: { privacy: 'Datenschutz' },
+    es: { privacy: 'Privacidad' },
+    fr: { privacy: 'Confidentialité' },
+    pl: { privacy: 'Prywatność' },
+    ja: { privacy: 'プライバシーポリシー' },
+    ko: { privacy: '개인정보 처리방침' },
+    'pt-br': { privacy: 'Privacidade' },
+    'pt-pt': { privacy: 'Privacidade' },
+    'zh-hans': { privacy: '隐私政策' },
+    'zh-hant': { privacy: '隱私權政策' },
+    ar: { privacy: 'الخصوصية' },
+    bn: { privacy: 'গোপনীয়তা' },
+    da: { privacy: 'Privatliv' },
+    el: { privacy: 'Απόρρητο' },
+    fi: { privacy: 'Tietosuoja' },
+    hi: { privacy: 'गोपनीयता' },
+    id: { privacy: 'Privasi' },
+    it: { privacy: 'Privacy' },
+    no: { privacy: 'Personvern' },
+    pa: { privacy: 'ਪਰਦੇਦਾਰੀ' },
+    sv: { privacy: 'Integritet' }
   };
 
   function initFooter() {
@@ -102,10 +158,13 @@
   initFooter();
 
   // ── Hreflang Injector ───────────────────────────────────
-  // Generates <link rel="alternate" hreflang="..."> tags for every
-  // supported language. Currently English-only; add codes here as
-  // localized pages are created.
-  const HREFLANG_LANGS = ['en'];
+  // Generates one <link rel="alternate" hreflang="..."> tag per supported language
+  // by detecting the current page's language prefix and page path, then
+  // substituting each supported language prefix. x-default points to English.
+  // The page part is normalised to the canonical form (no ".html"), so it
+  // matches the canonical URL, the sitemap and the App Store Connect URLs
+  // (/de/ and /de/privacy).
+  const HREFLANG_LANGS = ['en', 'de', 'es', 'fr', 'pl', 'ja', 'ko', 'pt-br', 'pt-pt', 'zh-hans', 'zh-hant', 'ar', 'bn', 'da', 'el', 'fi', 'hi', 'id', 'it', 'no', 'pa', 'sv'];
   const HREFLANG_ORIGIN = 'https://plugscope.app';
 
   function initHreflang() {
@@ -113,7 +172,8 @@
     const match = path.match(/^\/([a-z]{2}(?:-[a-z]+)?)(\/.*)?$/);
     if (!match) return;
 
-    const pagePart = match[2] || '/';
+    // "/" for the landing page, "/privacy" for the privacy policy
+    const pagePart = (match[2] || '/').replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
 
     const head = document.head;
     HREFLANG_LANGS.forEach(function(lang) {
@@ -134,7 +194,28 @@
 
   // ── Skip-Link Injector ──────────────────────────────────
   const SKIP_STRINGS = {
-    en: 'Skip to content'
+    en: 'Skip to content',
+    de: 'Zum Inhalt springen',
+    es: 'Ir al contenido',
+    fr: 'Aller au contenu',
+    pl: 'Przejdź do treści',
+    ja: '本文へスキップ',
+    ko: '본문으로 건너뛰기',
+    'pt-br': 'Pular para o conteúdo',
+    'pt-pt': 'Saltar para o conteúdo',
+    'zh-hans': '跳至正文',
+    'zh-hant': '跳至正文',
+    ar: 'انتقل إلى المحتوى',
+    bn: 'মূল বিষয়বস্তুতে যান',
+    da: 'Gå til indhold',
+    el: 'Μετάβαση στο περιεχόμενο',
+    fi: 'Siirry sisältöön',
+    hi: 'सामग्री पर जाएँ',
+    id: 'Langsung ke konten',
+    it: 'Vai al contenuto',
+    no: 'Hopp til innhold',
+    pa: 'ਸਮੱਗਰੀ ਵੱਲ ਜਾਓ',
+    sv: 'Hoppa till innehåll'
   };
 
   function initSkipLink() {
@@ -151,7 +232,28 @@
   // ── Nav Items Injector ──────────────────────────────────
   // Populates <ul id="primary-menu" class="nav-list"></ul> based on page type.
   const NAV_STRINGS = {
-    en: { features: 'Features', screenshots: 'Screenshots', home: 'Home' }
+    en: { features: 'Features', screenshots: 'Screenshots', support: 'Support', home: 'Home' },
+    de: { features: 'Funktionen', screenshots: 'Screenshots', support: 'Support', home: 'Startseite' },
+    es: { features: 'Funciones', screenshots: 'Capturas de pantalla', support: 'Soporte', home: 'Inicio' },
+    fr: { features: 'Fonctionnalités', screenshots: 'Captures d\'écran', support: 'Assistance', home: 'Accueil' },
+    pl: { features: 'Funkcje', screenshots: 'Zrzuty ekranu', support: 'Pomoc', home: 'Strona główna' },
+    ja: { features: '機能', screenshots: 'スクリーンショット', support: 'サポート', home: 'ホーム' },
+    ko: { features: '기능', screenshots: '스크린샷', support: '지원', home: '홈' },
+    'pt-br': { features: 'Recursos', screenshots: 'Capturas de tela', support: 'Suporte', home: 'Início' },
+    'pt-pt': { features: 'Funcionalidades', screenshots: 'Capturas de ecrã', support: 'Suporte', home: 'Início' },
+    'zh-hans': { features: '功能', screenshots: '屏幕截图', support: '支持', home: '首页' },
+    'zh-hant': { features: '功能', screenshots: '螢幕截圖', support: '支援', home: '首頁' },
+    ar: { features: 'الميزات', screenshots: 'لقطات الشاشة', support: 'الدعم', home: 'الرئيسية' },
+    bn: { features: 'ফিচার', screenshots: 'স্ক্রিনশট', support: 'সহায়তা', home: 'হোম' },
+    da: { features: 'Funktioner', screenshots: 'Skærmbilleder', support: 'Support', home: 'Hjem' },
+    el: { features: 'Λειτουργίες', screenshots: 'Στιγμιότυπα οθόνης', support: 'Υποστήριξη', home: 'Αρχική' },
+    fi: { features: 'Ominaisuudet', screenshots: 'Näyttökuvat', support: 'Tuki', home: 'Etusivu' },
+    hi: { features: 'फ़ीचर', screenshots: 'स्क्रीनशॉट', support: 'सहायता', home: 'होम' },
+    id: { features: 'Fitur', screenshots: 'Tangkapan layar', support: 'Dukungan', home: 'Beranda' },
+    it: { features: 'Funzionalità', screenshots: 'Schermate', support: 'Assistenza', home: 'Home' },
+    no: { features: 'Funksjoner', screenshots: 'Skjermbilder', support: 'Støtte', home: 'Hjem' },
+    pa: { features: 'ਫੀਚਰ', screenshots: 'ਸਕ੍ਰੀਨਸ਼ਾਟ', support: 'ਸਹਾਇਤਾ', home: 'ਮੁੱਖ ਪੰਨਾ' },
+    sv: { features: 'Funktioner', screenshots: 'Skärmbilder', support: 'Support', home: 'Hem' }
   };
 
   function initNavItems() {
@@ -168,9 +270,11 @@
     if (isIndex) {
       items.push({ label: s.features, href: '#features' });
       items.push({ label: s.screenshots, href: '#screenshots' });
+      items.push({ label: s.support, href: '#support' });
     } else {
       items.push({ label: s.home, href: './' });
       items.push({ label: s.features, href: './#features' });
+      items.push({ label: s.support, href: './#support' });
     }
 
     ul.innerHTML = '';
@@ -194,15 +298,108 @@
   const STORE_URLS = {
     'PlugScope': 'https://apps.apple.com/us/app/plugscope/id6790723352?mt=12'
   };
+  // Mac App Store badge artwork lives under
+  // assets/images/Download-on-the-Mac-App-Store/<folder>/. Apple publishes no
+  // badge for bn, hi or pa, so those pages use the US/UK artwork with a
+  // translated alt text.
+  function macBadge(folder, code, stamp, alt, ariaPrefix) {
+    var base = 'Download-on-the-Mac-App-Store/' + folder + '/Download_on_Mac_App_Store/';
+    var file = 'Download_on_the_Mac_App_Store_Badge_' + code + '_RGB_';
+    return {
+      alt: alt,
+      ariaPrefix: ariaPrefix,
+      dark: base + 'Black_lockup/SVG/' + file + 'blk_' + stamp + '.svg',
+      light: base + 'White_lockup/SVG/' + file + 'wht_' + stamp + '.svg'
+    };
+  }
   const STORE_BADGE_DATA = {
     en: {
       comingSoon: 'Coming soon',
-      mac: {
-        alt: 'Download on the Mac App Store',
-        ariaPrefix: 'coming soon on the Mac App Store',
-        dark: 'Download-on-the-Mac-App-Store/US/Download_on_Mac_App_Store/Black_lockup/SVG/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg',
-        light: 'Download-on-the-Mac-App-Store/US/Download_on_Mac_App_Store/White_lockup/SVG/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_wht_092917.svg'
-      }
+      mac: macBadge('US', 'US-UK', '092917', 'Download on the Mac App Store', 'coming soon on the Mac App Store')
+    },
+    de: {
+      comingSoon: 'Demnächst verfügbar',
+      mac: macBadge('DE', 'DE', '092917', 'Laden im Mac App Store', 'bald im Mac App Store verfügbar')
+    },
+    es: {
+      comingSoon: 'Próximamente',
+      mac: macBadge('ES', 'ES', '100217', 'Descargar en el Mac App Store', 'próximamente en el Mac App Store')
+    },
+    fr: {
+      comingSoon: 'Bientôt disponible',
+      mac: macBadge('FR', 'FR', '100217', 'Télécharger sur le Mac App Store', 'bientôt disponible sur le Mac App Store')
+    },
+    pl: {
+      comingSoon: 'Wkrótce',
+      mac: macBadge('PL', 'PL', '100317', 'Pobierz z Mac App Store', 'wkrótce w Mac App Store')
+    },
+    ja: {
+      comingSoon: '近日公開',
+      mac: macBadge('JP', 'JP', '100317', 'Mac App Storeからダウンロード', '近日Mac App Storeに登場')
+    },
+    ko: {
+      comingSoon: '출시 예정',
+      mac: macBadge('KR', 'KR', '100317', 'Mac App Store에서 다운로드', '곧 Mac App Store에 출시')
+    },
+    'pt-br': {
+      comingSoon: 'Em breve',
+      mac: macBadge('PTBR', 'PTBR', '100317', 'Baixar na Mac App Store', 'em breve na Mac App Store')
+    },
+    'pt-pt': {
+      comingSoon: 'Brevemente',
+      mac: macBadge('PTPT', 'PTPT', '100317', 'Transferir na Mac App Store', 'brevemente na Mac App Store')
+    },
+    'zh-hans': {
+      comingSoon: '即将推出',
+      mac: macBadge('CN(SC)', 'CNSC', '092917', '在 Mac App Store 下载', '即将登陆 Mac App Store')
+    },
+    'zh-hant': {
+      comingSoon: '即將推出',
+      mac: macBadge('HKTW(TC)', 'CNTC', '100217', '在 Mac App Store 下載', '即將登陸 Mac App Store')
+    },
+    ar: {
+      comingSoon: 'قريبًا',
+      mac: macBadge('AR', 'AR', '102417', 'التنزيل من Mac App Store', 'قريبًا على Mac App Store')
+    },
+    bn: {
+      comingSoon: 'শীঘ্রই আসছে',
+      mac: macBadge('US', 'US-UK', '092917', 'Mac App Store থেকে ডাউনলোড করুন', 'শীঘ্রই Mac App Store-এ আসছে')
+    },
+    da: {
+      comingSoon: 'Kommer snart',
+      mac: macBadge('DK', 'DK', '100217', 'Hent i Mac App Store', 'kommer snart i Mac App Store')
+    },
+    el: {
+      comingSoon: 'Σύντομα διαθέσιμο',
+      mac: macBadge('GR', 'GR', '100217', 'Λήψη από το Mac App Store', 'σύντομα στο Mac App Store')
+    },
+    fi: {
+      comingSoon: 'Tulossa pian',
+      mac: macBadge('FI', 'FI', '100217', 'Lataa Mac App Storesta', 'tulossa pian Mac App Storeen')
+    },
+    hi: {
+      comingSoon: 'जल्द आ रहा है',
+      mac: macBadge('US', 'US-UK', '092917', 'Mac App Store से डाउनलोड करें', 'जल्द ही Mac App Store पर')
+    },
+    id: {
+      comingSoon: 'Segera hadir',
+      mac: macBadge('ID', 'ID', '100317', 'Unduh di Mac App Store', 'segera hadir di Mac App Store')
+    },
+    it: {
+      comingSoon: 'Prossimamente',
+      mac: macBadge('IT', 'IT', '100317', 'Scarica su Mac App Store', 'prossimamente su Mac App Store')
+    },
+    no: {
+      comingSoon: 'Kommer snart',
+      mac: macBadge('NO', 'NO', '100317', 'Last ned fra Mac App Store', 'kommer snart i Mac App Store')
+    },
+    pa: {
+      comingSoon: 'ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ',
+      mac: macBadge('US', 'US-UK', '092917', 'Mac App Store ਤੋਂ ਡਾਊਨਲੋਡ ਕਰੋ', 'ਜਲਦੀ ਹੀ Mac App Store ਵਿੱਚ')
+    },
+    sv: {
+      comingSoon: 'Kommer snart',
+      mac: macBadge('SE', 'SE', '100317', 'Hämta i Mac App Store', 'kommer snart i Mac App Store')
     }
   };
 
@@ -254,14 +451,22 @@
     var isIndex = /\/[a-z]{2}(?:-[a-z]+)?\/$/.test(path) || /\/[a-z]{2}(?:-[a-z]+)?\/index\.html$/.test(path);
     if (!isIndex) return;
 
+    // The description and URL follow the page: English uses the text below, other
+    // languages use their own og:description, and the URL is the page's canonical one.
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var ogDescription = document.querySelector('meta[property="og:description"]');
+    var englishDescription = 'A menu-bar utility that maps your Mac\'s USB and Thunderbolt topology (buses, hubs, devices, link speeds, power budgets, live disk throughput and attached storage).';
+    var description = (getPageLang() !== 'en' && ogDescription && ogDescription.content) ? ogDescription.content : englishDescription;
+
     var schema = {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       'name': 'PlugScope',
       'operatingSystem': 'macOS',
       'applicationCategory': 'UtilitiesApplication',
-      'description': 'A menu-bar utility that maps your Mac\'s USB and Thunderbolt topology (buses, hubs, devices, link speeds, power budgets, live disk throughput and attached storage).',
-      'url': 'https://plugscope.app/en/',
+      'inLanguage': getPageLang(),
+      'description': description,
+      'url': canonical ? canonical.href : 'https://plugscope.app/en/',
       'author': {
         '@type': 'Organization',
         'name': 'Greenwood IT Consultancy Ltd'
@@ -385,7 +590,8 @@
 
     const modal = document.createElement('div');
     modal.className = 'screenshot-modal';
-    modal.innerHTML = '<div class="screenshot-modal__backdrop"></div><div class="screenshot-modal__content"><button class="screenshot-modal__close" aria-label="Close">&times;</button><img class="screenshot-modal__image" alt="" /></div>';
+    const uiText = UI_STRINGS[resolveLang(UI_STRINGS)] || UI_STRINGS.en;
+    modal.innerHTML = '<div class="screenshot-modal__backdrop"></div><div class="screenshot-modal__content"><button class="screenshot-modal__close" aria-label="' + uiText.close + '">&times;</button><img class="screenshot-modal__image" alt="" /></div>';
     document.body.appendChild(modal);
 
     const modalImg = modal.querySelector('.screenshot-modal__image');
@@ -430,7 +636,28 @@
   // ── Cookie Consent Injector ──────────────────────────────
   // Usage: <body data-cookie-consent>
   const COOKIE_STRINGS = {
-    en: { text: 'We use cookies to analyse site traffic. By clicking "Accept", you consent to our use of cookies.', accept: 'Accept', deny: 'Deny', privacy: 'Privacy policy' }
+    en: { text: 'We use cookies to analyse site traffic. By clicking "Accept", you consent to our use of cookies.', accept: 'Accept', deny: 'Deny', privacy: 'Privacy policy' },
+    de: { text: 'Wir verwenden Cookies, um den Website-Traffic zu analysieren. Mit einem Klick auf "Akzeptieren" stimmen Sie der Verwendung von Cookies zu.', accept: 'Akzeptieren', deny: 'Ablehnen', privacy: 'Datenschutzerklärung' },
+    es: { text: 'Utilizamos cookies para analizar el tráfico del sitio. Al hacer clic en «Aceptar» acepta nuestro uso de cookies.', accept: 'Aceptar', deny: 'Rechazar', privacy: 'Política de privacidad' },
+    fr: { text: 'Nous utilisons des cookies pour analyser le trafic du site. En cliquant sur «\u00a0Accepter\u00a0», vous consentez à notre utilisation des cookies.', accept: 'Accepter', deny: 'Refuser', privacy: 'Politique de confidentialité' },
+    pl: { text: 'Używamy plików cookie do analizy ruchu na stronie. Klikając "Akceptuj", wyrażasz zgodę na używanie przez nas plików cookie.', accept: 'Akceptuj', deny: 'Odrzuć', privacy: 'Polityka prywatności' },
+    ja: { text: '当サイトでは、サイトのトラフィックを分析するためにCookieを使用しています。「同意」をクリックすると、Cookieの使用に同意したことになります。', accept: '同意', deny: '拒否', privacy: 'プライバシーポリシー' },
+    ko: { text: '당사는 사이트 트래픽을 분석하기 위해 쿠키를 사용합니다. "동의"를 클릭하면 쿠키 사용에 동의하게 됩니다.', accept: '동의', deny: '거부', privacy: '개인정보 처리방침' },
+    'pt-br': { text: 'Usamos cookies para analisar o tráfego do site. Ao clicar em "Aceitar", você consente com o uso de cookies.', accept: 'Aceitar', deny: 'Recusar', privacy: 'Política de privacidade' },
+    'pt-pt': { text: 'Utilizamos cookies para analisar o tráfego do site. Ao clicar em "Aceitar", consente a utilização de cookies.', accept: 'Aceitar', deny: 'Recusar', privacy: 'Política de privacidade' },
+    'zh-hans': { text: '我们使用 Cookie 来分析网站流量。点击"接受"即表示同意我们使用 Cookie。', accept: '接受', deny: '拒绝', privacy: '隐私政策' },
+    'zh-hant': { text: '我們使用 Cookie 來分析網站流量。點擊「接受」即表示同意我們使用 Cookie。', accept: '接受', deny: '拒絕', privacy: '隱私權政策' },
+    ar: { text: 'نستخدم ملفات تعريف الارتباط لتحليل حركة الزيارات إلى الموقع. بالنقر على «قبول» فإنك توافق على استخدامنا لها.', accept: 'قبول', deny: 'رفض', privacy: 'سياسة الخصوصية' },
+    bn: { text: 'আমরা সাইটের ট্রাফিক বিশ্লেষণের জন্য কুকি ব্যবহার করি। "গ্রহণ করুন" ক্লিক করলে আপনি আমাদের কুকি ব্যবহারে সম্মতি দিচ্ছেন।', accept: 'গ্রহণ করুন', deny: 'প্রত্যাখ্যান করুন', privacy: 'গোপনীয়তা নীতি' },
+    da: { text: 'Vi bruger cookies til at analysere trafikken på webstedet. Ved at klikke på "Accepter" samtykker du til vores brug af cookies.', accept: 'Accepter', deny: 'Afvis', privacy: 'Privatlivspolitik' },
+    el: { text: 'Χρησιμοποιούμε cookies για την ανάλυση της επισκεψιμότητας του ιστότοπου. Κάνοντας κλικ στο «Αποδοχή», συναινείτε στη χρήση των cookies.', accept: 'Αποδοχή', deny: 'Απόρριψη', privacy: 'Πολιτική απορρήτου' },
+    fi: { text: 'Käytämme evästeitä sivuston liikenteen analysointiin. Napsauttamalla "Hyväksy" annat suostumuksesi evästeiden käyttöön.', accept: 'Hyväksy', deny: 'Hylkää', privacy: 'Tietosuojakäytäntö' },
+    hi: { text: 'हम साइट के ट्रैफ़िक का विश्लेषण करने के लिए कुकीज़ का उपयोग करते हैं। "स्वीकार करें" पर क्लिक करके आप कुकीज़ के हमारे उपयोग के लिए सहमति देते हैं।', accept: 'स्वीकार करें', deny: 'अस्वीकार करें', privacy: 'गोपनीयता नीति' },
+    id: { text: 'Kami menggunakan cookie untuk menganalisis lalu lintas situs. Dengan mengeklik "Terima", Anda menyetujui penggunaan cookie oleh kami.', accept: 'Terima', deny: 'Tolak', privacy: 'Kebijakan privasi' },
+    it: { text: 'Utilizziamo i cookie per analizzare il traffico del sito. Facendo clic su "Accetta", acconsenti all\'uso dei cookie.', accept: 'Accetta', deny: 'Rifiuta', privacy: 'Informativa sulla privacy' },
+    no: { text: 'Vi bruker informasjonskapsler til å analysere trafikken på nettstedet. Ved å klikke på «Godta» samtykker du til at vi bruker informasjonskapsler.', accept: 'Godta', deny: 'Avslå', privacy: 'Personvernerklæring' },
+    pa: { text: 'ਅਸੀਂ ਸਾਈਟ ਦੇ ਟ੍ਰੈਫ਼ਿਕ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ ਕੂਕੀਜ਼ ਵਰਤਦੇ ਹਾਂ। "ਮਨਜ਼ੂਰ ਕਰੋ" \'ਤੇ ਕਲਿੱਕ ਕਰਕੇ ਤੁਸੀਂ ਕੂਕੀਜ਼ ਦੀ ਸਾਡੀ ਵਰਤੋਂ ਲਈ ਸਹਿਮਤੀ ਦਿੰਦੇ ਹੋ।', accept: 'ਮਨਜ਼ੂਰ ਕਰੋ', deny: 'ਅਸਵੀਕਾਰ ਕਰੋ', privacy: 'ਪਰਦੇਦਾਰੀ ਨੀਤੀ' },
+    sv: { text: 'Vi använder cookies för att analysera trafiken på webbplatsen. Genom att klicka på "Godkänn" samtycker du till vår användning av cookies.', accept: 'Godkänn', deny: 'Avvisa', privacy: 'Integritetspolicy' }
   };
 
   function initCookieConsent() {
@@ -439,7 +666,8 @@
     const lang = resolveLang(COOKIE_STRINGS);
     const s = COOKIE_STRINGS[lang] || COOKIE_STRINGS.en;
     const privacyHref = './privacy.html';
-    const sep = ' ';
+    // Japanese and Chinese do not put a space between sentences.
+    const sep = (lang === 'ja' || lang === 'zh-hans' || lang === 'zh-hant') ? '' : ' ';
 
     const banner = document.createElement('div');
     banner.className = 'cookie-consent';
@@ -474,34 +702,24 @@
     denyBtn.addEventListener('click', () => {
       try { localStorage.setItem('cookieConsent', 'denied'); } catch { /* ignore */ }
       banner.classList.remove('show');
-      disableAnalytics();
     });
   }
 
-  function enableAnalytics() {
-    if (typeof gtag !== 'undefined') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      const pagePath = window.location.pathname + window.location.search + window.location.hash;
-      const gaScript = document.querySelector('script[src*="googletagmanager.com/gtag/js?id="]');
-      let measurementId = null;
-      if (gaScript && gaScript.getAttribute('src')) {
-        try {
-          const u = new URL(gaScript.getAttribute('src'), window.location.href);
-          measurementId = u.searchParams.get('id');
-        } catch (_) { measurementId = null; }
-      }
-      if (measurementId) {
-        gtag('config', measurementId, { page_path: pagePath });
-      } else {
-        gtag('event', 'page_view', { page_path: pagePath });
-      }
-    }
-  }
+  let analyticsLoaded = false;
 
-  function disableAnalytics() {
-    if (typeof gtag !== 'undefined') {
-      gtag('consent', 'update', { 'analytics_storage': 'denied' });
-    }
+  function enableAnalytics() {
+    if (analyticsLoaded || typeof gtag !== 'function') return;
+    analyticsLoaded = true;
+
+    const measurementId = 'G-WMME265SQC';
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', measurementId);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.appendChild(script);
   }
 
   initCookieConsent();

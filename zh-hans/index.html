@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>适用于 macOS 的 PlugScope：菜单栏中的 USB 和 Thunderbolt 拓扑</title>
+  <meta name="description" content="在菜单栏中显示你的 Mac 的 USB 和 Thunderbolt 设备，并提供供电预算、链路速度、集线器共用带宽和实时磁盘吞吐量。标出链路降级和反复断开连接的设备。" />
+  <meta name="keywords" content="雷雳, USB4, 集线器, 扩展坞, 线缆, 供电, 读写速度, 硬盘, SSD, 端口, 菜单栏, Mac" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/zh-hans/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/zh-hans/" />
+  <meta property="og:title" content="适用于 macOS 的 PlugScope：菜单栏中的 USB 和 Thunderbolt 拓扑" />
+  <meta property="og:description" content="在菜单栏中显示你的 Mac 的 USB 和 Thunderbolt 设备，并提供供电预算、链路速度和实时磁盘吞吐量。" />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope 应用图标" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="zh_CN" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/zh-hans/" />
+  <meta name="twitter:title" content="适用于 macOS 的 PlugScope：菜单栏中的 USB 和 Thunderbolt 拓扑" />
+  <meta name="twitter:description" content="在菜单栏中显示你的 Mac 的 USB 和 Thunderbolt 设备，并提供供电预算、链路速度和实时磁盘吞吐量。" />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope 应用图标" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope 首页">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="主导航">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">菜单</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"./","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="zh-hans"></div>
+      <button class="theme-toggle" aria-label="切换主题" title="切换主题"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope 应用图标" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>适用于 macOS 的 PlugScope</h1>
+        <p class="product-lead">PlugScope 在菜单栏中绘制你的 Mac 的 USB 和 Thunderbolt 拓扑（总线、集线器、设备和已连接的存储设备），并显示供电预算、链路速度和实时磁盘吞吐量。</p>
+
+        <ul class="product-highlights">
+          <li>菜单栏中的实时 USB 和 Thunderbolt 拓扑</li>
+          <li>彩色供电预算计，超出预算时发出警报</li>
+          <li>检测由低性能线缆和端口造成的链路降级</li>
+          <li>断开连接诊断：连接、断开连接和链路变化的历史记录，并对反复断开连接的设备发出警告</li>
+          <li>集线器共用带宽，覆盖每个集线器后的设备</li>
+          <li>磁盘读写吞吐量，可选显示随时间变化的图表</li>
+          <li>Thunderbolt / USB4 总线、模式和链路速度详情</li>
+          <li>支持 22 种语言，包括从右向左阅读的阿拉伯语</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">免费使用 7 天，之后一次性购买：PlugScope 完全访问权限包含全部功能，无需订阅。</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="适用于 macOS 的 PlugScope 屏幕截图">
+        <h2 class="product-shot-title">屏幕截图</h2>
+        <p class="product-shot-lead">包含浅色和深色屏幕截图，会跟随网站主题切换。</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 屏幕截图">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hans/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hans/plugscope-overview-light.webp" alt="macOS 上的 USB 和 Thunderbolt 拓扑概览" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB 和 Thunderbolt 拓扑：每条总线、每个集线器和每个设备。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 屏幕截图">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hans/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hans/plugscope-alerts-light.webp" alt="macOS 上的供电和链路警报" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>针对超出预算的集线器和链路降级的警报。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 屏幕截图">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hans/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hans/plugscope-thunderbolt-light.webp" alt="macOS 上的 Thunderbolt 和 USB4 总线详情" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt 和 USB4 的链路速度、模式和 fabric。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 屏幕截图">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hans/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hans/plugscope-history-light.webp" alt="macOS 上的连接、断开连接和链路更改历史记录" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>每次连接、断开连接和链路更改，都附有时间。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">功能</h2>
+      <p>现代 Mac 通过寥寥几个端口连接大量设备：扩展坞、SSD、音频接口、摄像头、读卡器、显示器。存储设备总是断开连接、集线器无法为所有设备供电，或线缆悄悄协商出更低的链路速度时，原因通常看不见。PlugScope 会显示每个设备的功耗和协商得到的链路速度。</p>
+      <ul>
+        <li>主控制器、集线器和设备显示在分组、可折叠的 USB 拓扑列表中。</li>
+        <li>彩色供电预算计（绿色、琥珀色、红色）显示每个设备的功耗与可用预算之比，并标出已用 / 预算 mA 和百分比。</li>
+        <li>供电警报会在超出预算的集线器和供电不足的设备导致断开连接之前将其标出。</li>
+        <li>链路降级检测会找出链路速度低于其所支持速度的 USB 设备（例如 20 Gb/s 的 SSD 链路速度仅为 480 Mb/s），以及链路速度低于 40 Gb/s 的 Thunderbolt 3 或 4 设备，方便你检查线缆或端口。插入低速 USB 设备时会发送通知。</li>
+        <li>断开连接诊断会保留连接、断开连接和链路变化的历史记录，并注明某项变化是在 Mac 唤醒后还是睡眠期间发现的。一小时内断开连接三次或更多次的设备，其卡片上会显示警告并发送通知。</li>
+        <li>集线器共用带宽会为集线器后的设备显示它们共用的集线器链路，以及还有多少其他设备在使用它，并在磁盘活动占满大部分带宽时发出警告。</li>
+        <li>磁盘吞吐量显示存储设备的读写速率，取样自 IOKit，可选显示吞吐量随时间变化的图表。</li>
+        <li>Thunderbolt / USB4 详情包括每条总线的状态、链路速度、模式（TB3/TB4/USB4）、LC 版本、switch UID/版本，以及供应商 ID 和设备 ID。</li>
+        <li>仪表盘摘要显示设备数量、总功耗、最快的 USB 和 Thunderbolt 链路，以及按类型的分类统计。</li>
+        <li>存储详情包括磁盘、容量、SMART 状态、分区方案和每个卷的信息。</li>
+        <li>设备按角色标注：存储、音频、输入、摄像头、网络等。</li>
+        <li>PlugScope 常驻菜单栏：点按左键打开弹出窗口，点按右键显示选项。你可以将其固定保持打开、切换图表、显示集线器和总线、为图标添加可选的橙色或红色状态圆点，以及在登录时打开。</li>
+        <li>导出报告（右键菜单）会将拓扑、供电、链路降级和最近的历史记录快照保存为 JSON 或 Markdown。</li>
+        <li>PlugScope 支持 22 种语言，包括从右向左阅读的阿拉伯语。</li>
+      </ul>
+
+      <h3>隐私</h3>
+      <p>PlugScope 通过 system_profiler 和 IOKit 在本地读取设备信息。不会上传任何内容，也没有账户、广告或跟踪器。</p>
+
+      <h3>一次性购买</h3>
+      <p>PlugScope 完全访问权限为一次性购买，无需订阅，支持家人共享。</p>
+
+      <h3>为菜单栏而生</h3>
+      <ul>
+        <li>原生 macOS 菜单栏工具</li>
+        <li>跟随系统外观，支持浅色和深色模式</li>
+        <li>通过 system_profiler 和 IOKit 在本地读取，没有账户、广告和跟踪</li>
+        <li>固定弹出窗口保持打开、切换图表，以及在登录时打开</li>
+      </ul>
+      <p><small>注：macOS 不提供 USB/Thunderbolt 流量本身的单设备字节计数器，因此吞吐量和集线器带宽数据反映的是磁盘读写活动，而不是原始总线流量。</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">支持</h2>
+      <p>如需帮助、报告问题或咨询购买事宜，请给我们发送电子邮件： <a href="#" data-email="contact|gitc.digital">显示邮箱地址</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope untuk macOS: topologi USB dan Thunderbolt di bilah menu</title>
+  <meta name="description" content="Menampilkan perangkat USB dan Thunderbolt di Mac Anda di bilah menu, lengkap dengan anggaran daya, kecepatan koneksi, bandwidth hub bersama, dan throughput disk secara langsung. Menandai koneksi menurun dan perangkat yang terus terputus." />
+  <meta name="keywords" content="hub, dock, kabel, daya, kecepatan, transfer, drive, SSD, flashdisk, port, perangkat, USB4, SMART, bilah menu" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/id/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/id/" />
+  <meta property="og:title" content="PlugScope untuk macOS: topologi USB dan Thunderbolt di bilah menu" />
+  <meta property="og:description" content="Menampilkan perangkat USB dan Thunderbolt di Mac Anda di bilah menu, lengkap dengan anggaran daya, kecepatan koneksi, dan throughput disk secara langsung." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="Ikon aplikasi PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="id_ID" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/id/" />
+  <meta name="twitter:title" content="PlugScope untuk macOS: topologi USB dan Thunderbolt di bilah menu" />
+  <meta name="twitter:description" content="Menampilkan perangkat USB dan Thunderbolt di Mac Anda di bilah menu, lengkap dengan anggaran daya, kecepatan koneksi, dan throughput disk secara langsung." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="Ikon aplikasi PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="Beranda PlugScope">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Navigasi utama">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Menu</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"./","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="id"></div>
+      <button class="theme-toggle" aria-label="Ganti tema" title="Ganti tema"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="Ikon aplikasi PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope untuk macOS</h1>
+        <p class="product-lead">PlugScope memetakan topologi USB dan Thunderbolt di Mac Anda (bus, hub, perangkat, dan penyimpanan yang terpasang) dari bilah menu, lengkap dengan anggaran daya, kecepatan koneksi, dan throughput disk secara langsung.</p>
+
+        <ul class="product-highlights">
+          <li>Topologi USB dan Thunderbolt langsung di bilah menu</li>
+          <li>Meter anggaran daya berkode warna dengan peringatan saat melebihi anggaran</li>
+          <li>Deteksi koneksi menurun akibat kabel dan port berkinerja rendah</li>
+          <li>Diagnosis perangkat terputus: riwayat terhubung, terputus, dan perubahan koneksi, dengan peringatan untuk perangkat yang terus terputus</li>
+          <li>Bandwidth hub bersama untuk perangkat di balik setiap hub</li>
+          <li>Throughput baca/tulis disk dengan grafik dari waktu ke waktu opsional</li>
+          <li>Detail bus, mode, dan kecepatan koneksi Thunderbolt / USB4</li>
+          <li>22 bahasa, termasuk Arab, yang dibaca dari kanan ke kiri</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Gratis 7 hari, lalu pembelian sekali bayar: PlugScope Akses Penuh mencakup semua fitur, tanpa langganan.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="Tangkapan layar PlugScope untuk macOS">
+        <h2 class="product-shot-title">Tangkapan layar</h2>
+        <p class="product-shot-lead">Berisi tangkapan layar terang dan gelap yang mengikuti tema situs web.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Tangkapan layar macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/id/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/id/plugscope-overview-light.webp" alt="Ikhtisar topologi USB dan Thunderbolt di macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Topologi USB dan Thunderbolt: setiap bus, hub, dan perangkat.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Tangkapan layar macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/id/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/id/plugscope-alerts-light.webp" alt="Peringatan daya dan koneksi di macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Peringatan untuk hub yang melebihi anggaran daya dan koneksi menurun.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Tangkapan layar macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/id/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/id/plugscope-thunderbolt-light.webp" alt="Detail bus Thunderbolt dan USB4 di macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Kecepatan koneksi, mode, dan fabric Thunderbolt dan USB4.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Tangkapan layar macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/id/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/id/plugscope-history-light.webp" alt="Riwayat peristiwa terhubung, terputus, dan koneksi berubah di macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Terhubung, terputus, koneksi berubah, lengkap dengan waktu.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Fitur</h2>
+      <p>Mac modern menjalankan banyak hal lewat beberapa port saja: dock, SSD, antarmuka audio, kamera, pembaca kartu, layar. Saat drive terus terputus, hub tidak sanggup memberi daya ke semuanya, atau kabel diam-diam menegosiasikan koneksi yang lebih lambat, penyebabnya biasanya tidak terlihat. PlugScope menampilkan konsumsi daya dan kecepatan koneksi hasil negosiasi tiap perangkat.</p>
+      <ul>
+        <li>Pengontrol host, hub, dan perangkat muncul dalam daftar topologi USB berkelompok yang bisa dilipat.</li>
+        <li>Meter anggaran daya berkode warna (hijau, ambar, merah) menunjukkan konsumsi daya tiap perangkat terhadap anggaran yang tersedia, lengkap dengan mA terpakai / anggaran dan persentase.</li>
+        <li>Peringatan daya menandai hub yang melebihi anggaran daya dan perangkat berdaya kurang sebelum menyebabkan terputus.</li>
+        <li>Deteksi koneksi menurun mengenali perangkat USB yang koneksinya di bawah kecepatan yang didukungnya (mis. SSD 20 Gb/s yang berjalan pada 480 Mb/s) dan perangkat Thunderbolt 3 atau 4 yang koneksinya di bawah 40 Gb/s, sehingga Anda bisa memeriksa kabel atau port. Mencolokkan perangkat USB yang lambat memunculkan notifikasi.</li>
+        <li>Diagnosis perangkat terputus menyimpan riwayat terhubung, terputus, dan perubahan koneksi yang mencatat apakah suatu perubahan terlihat setelah Mac bangun atau saat Mac tidur. Perangkat yang terputus tiga kali atau lebih dalam satu jam mendapat peringatan pada kartunya dan sebuah notifikasi.</li>
+        <li>Bandwidth hub bersama menampilkan, untuk perangkat di balik hub, koneksi hub yang mereka pakai bersama dan berapa banyak perangkat lain yang memakainya, serta memberi peringatan saat aktivitas disk memakai sebagian besar koneksi itu.</li>
+        <li>Throughput disk menampilkan laju baca/tulis perangkat penyimpanan, disampel dari IOKit, dengan grafik throughput dari waktu ke waktu yang bersifat opsional.</li>
+        <li>Detail Thunderbolt / USB4 mencakup status per bus, kecepatan koneksi, mode (TB3/TB4/USB4), versi LC, UID/versi switch, serta ID vendor/perangkat.</li>
+        <li>Ringkasan dasbor menampilkan jumlah perangkat, total konsumsi daya, koneksi USB dan Thunderbolt tercepat, serta rincian per jenis.</li>
+        <li>Detail penyimpanan mencakup disk, ukuran, status SMART, skema partisi, dan informasi per volume.</li>
+        <li>Perangkat diberi tag menurut perannya: drive, audio, input, kamera, jaringan, dan lainnya.</li>
+        <li>PlugScope berada di bilah menu: klik kiri membuka popover dan klik kanan menampilkan opsi. Anda bisa menyematkannya agar tetap terbuka, mengaktifkan atau mematikan grafik, menampilkan hub dan bus, menambahkan titik status oranye atau merah opsional pada ikon, dan membukanya saat login.</li>
+        <li>Ekspor laporan di menu klik kanan menyimpan cuplikan topologi, daya, koneksi menurun, dan riwayat terbaru dalam format JSON atau Markdown.</li>
+        <li>PlugScope tersedia dalam 22 bahasa, termasuk Arab, yang dibaca dari kanan ke kiri.</li>
+      </ul>
+
+      <h3>Privasi</h3>
+      <p>PlugScope membaca informasi perangkat secara lokal melalui system_profiler dan IOKit. Tidak ada yang diunggah, dan tidak ada akun, iklan, atau pelacak.</p>
+
+      <h3>Pembelian sekali bayar</h3>
+      <p>PlugScope Akses Penuh adalah satu kali pembelian tanpa langganan. Mendukung Family Sharing.</p>
+
+      <h3>Dibuat untuk bilah menu</h3>
+      <ul>
+        <li>Utilitas bilah menu macOS yang native</li>
+        <li>Mengikuti tampilan terang dan gelap sistem</li>
+        <li>Membaca secara lokal melalui system_profiler dan IOKit, tanpa akun, tanpa iklan, tanpa pelacakan</li>
+        <li>Sematkan popover agar tetap terbuka, aktifkan atau matikan grafik, dan buka saat login</li>
+      </ul>
+      <p><small>Catatan: macOS tidak menyediakan penghitung byte per perangkat untuk lalu lintas USB/Thunderbolt itu sendiri, sehingga angka throughput dan bandwidth hub mencerminkan aktivitas baca/tulis disk, bukan lalu lintas bus mentah.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Dukungan</h2>
+      <p>Untuk bantuan, laporan bug, atau pertanyaan tentang pembelian, kirim email kepada kami: <a href="#" data-email="contact|gitc.digital">Tampilkan email</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>
