@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fi" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope macOS:lle: USB- ja Thunderbolt-topologia valikkorivillä</title>
+  <meta name="description" content="Näyttää Macin USB- ja Thunderbolt-laitteet valikkorivillä sekä virtabudjetit, yhteysnopeudet, keskittimen jaetun kaistanleveyden ja levyn siirtonopeuden reaaliajassa. Merkitsee heikentyneet yhteydet ja laitteet, jotka irtoavat toistuvasti." />
+  <meta name="keywords" content="USB4, USB-C, keskitin, telakka, kaapeli, portti, virta, nopeus, SSD, laitteet, kovalevy, Mac, SMART, siirtonopeus" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/fi/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/fi/" />
+  <meta property="og:title" content="PlugScope macOS:lle: USB- ja Thunderbolt-topologia valikkorivillä" />
+  <meta property="og:description" content="Näyttää Macin USB- ja Thunderbolt-laitteet valikkorivillä sekä virtabudjetit, yhteysnopeudet ja levyn siirtonopeuden reaaliajassa." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope-sovelluksen kuvake" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="fi_FI" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/fi/" />
+  <meta name="twitter:title" content="PlugScope macOS:lle: USB- ja Thunderbolt-topologia valikkorivillä" />
+  <meta name="twitter:description" content="Näyttää Macin USB- ja Thunderbolt-laitteet valikkorivillä sekä virtabudjetit, yhteysnopeudet ja levyn siirtonopeuden reaaliajassa." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope-sovelluksen kuvake" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScopen etusivu">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Päävalikko">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Valikko</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"./","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="fi"></div>
+      <button class="theme-toggle" aria-label="Vaihda teema" title="Vaihda teema"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope-sovelluksen kuvake" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope macOS:lle</h1>
+        <p class="product-lead">PlugScope kartoittaa Macin USB- ja Thunderbolt-topologian (väylät, keskittimet, laitteet ja liitetyt tallennuslaitteet) valikkoriviltä ja näyttää virtabudjetit, yhteysnopeudet ja levyn siirtonopeuden reaaliajassa.</p>
+
+        <ul class="product-highlights">
+          <li>USB- ja Thunderbolt-topologia reaaliajassa valikkorivillä</li>
+          <li>Värikoodatut virtabudjettimittarit ja ylityshälytykset</li>
+          <li>Heikentyneiden yhteyksien tunnistus huonojen kaapeleiden ja porttien takia</li>
+          <li>Irtoamisten selvitys: liittämisten, irtoamisten ja yhteysmuutosten historia sekä varoitus laitteesta, joka irtoaa toistuvasti</li>
+          <li>Keskittimen jaettu kaistanleveys keskittimen takana oleville laitteille</li>
+          <li>Levyn luku- ja kirjoitusnopeus valinnaisella aikakaaviolla</li>
+          <li>Thunderbolt / USB4 -väylän, tilan ja yhteysnopeuden tiedot</li>
+          <li>22 kieltä, mukaan lukien arabia, jota luetaan oikealta vasemmalle</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Ilmainen 7 päivää, sen jälkeen kertaosto: PlugScope Täysi käyttöoikeus sisältää kaikki ominaisuudet, ilman tilausta.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="PlugScopen macOS-näyttökuvat">
+        <h2 class="product-shot-title">Näyttökuvat</h2>
+        <p class="product-shot-lead">Mukana vaaleat ja tummat näyttökuvat, jotka seuraavat sivuston teemaa.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS-näyttökuva">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/fi/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/fi/plugscope-overview-light.webp" alt="USB- ja Thunderbolt-topologian yleiskatsaus macOS:ssä" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB- ja Thunderbolt-topologia: jokainen väylä, keskitin ja laite.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS-näyttökuva">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/fi/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/fi/plugscope-alerts-light.webp" alt="Virta- ja yhteyshälytykset macOS:ssä" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Hälytykset budjetin ylittävistä keskittimistä ja heikentyneistä yhteyksistä.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS-näyttökuva">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/fi/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/fi/plugscope-thunderbolt-light.webp" alt="Thunderbolt- ja USB4-väylän tiedot macOS:ssä" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt- ja USB4-yhteyden nopeus, tila ja fabric.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS-näyttökuva">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/fi/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/fi/plugscope-history-light.webp" alt="Historia liittämisistä, irrottamisista ja yhteyden muutoksista macOS:ssä" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Liitetty, irrotettu, yhteys muuttui, kellonaikoineen.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Ominaisuudet</h2>
+      <p>Nykyiset Macit pyörittävät paljon asioita muutaman portin kautta: telakoita, SSD-levyjä, äänirajapintoja, kameroita, kortinlukijoita ja näyttöjä. Kun asema irtoilee, keskitin ei jaksa syöttää virtaa kaikelle tai kaapeli neuvottelee huomaamatta hitaamman yhteyden, syy on yleensä näkymätön. PlugScope näyttää jokaisen laitteen virrankulutuksen ja neuvotellun yhteysnopeuden.</p>
+      <ul>
+        <li>Isäntäohjaimet, keskittimet ja laitteet näkyvät ryhmitellyssä, tiivistettävässä USB-topologialuettelossa.</li>
+        <li>Värikoodattu virtabudjettimittari (vihreä, meripihka, punainen) näyttää kunkin laitteen virrankulutuksen käytettävissä olevaan budjettiin nähden sekä käytetyn määrän ja budjetin mA-arvoina ja prosentteina.</li>
+        <li>Virtahälytykset merkitsevät budjetin ylittävät keskittimet ja liian vähän virtaa saavat laitteet, ennen kuin ne aiheuttavat irtoamisia.</li>
+        <li>Heikentyneen yhteyden tunnistus huomaa USB-laitteen, jonka yhteys on tuettua nopeutta hitaampi (esim. SSD, joka tukee nopeutta 20 Gb/s ja jonka yhteysnopeus on 480 Mb/s), sekä Thunderbolt 3- tai Thunderbolt 4 -laitteen, jonka yhteys on alle 40 Gb/s, jotta voit tarkistaa kaapelin tai portin. Kun liität USB-laitteen hitaalla yhteydellä, siitä tulee ilmoitus.</li>
+        <li>Irtoamisten selvitys pitää historiaa liittämisistä, irtoamisista ja yhteysmuutoksista, ja siihen merkitään, jos muutos havaittiin Macin herättyä tai sen ollessa lepotilassa. Laite, joka irtoaa kolme kertaa tai useammin tunnissa, saa varoituksen korttiinsa ja ilmoituksen.</li>
+        <li>Keskittimen jaettu kaistanleveys näyttää keskittimen takana oleville laitteille jakamansa keskittimen yhteyden ja sen, montako muuta laitetta sitä käyttää, sekä varoittaa, kun levyaktiivisuus täyttää siitä suurimman osan.</li>
+        <li>Levyn siirtonopeus näyttää tallennuslaitteiden luku- ja kirjoitusnopeudet, joiden näytteet otetaan IOKitista, sekä valinnaisen siirtonopeuden aikakaavion.</li>
+        <li>Thunderbolt / USB4 -tiedot kattavat väyläkohtaisen tilanteen, yhteysnopeuden, tilan (TB3/TB4/USB4), LC-version, kytkimen UID:n ja version sekä valmistaja- ja laitetunnukset.</li>
+        <li>Yhteenveto näyttää laitteiden määrän, kokonaisvirrankulutuksen, nopeimmat USB- ja Thunderbolt-yhteydet sekä erittelyn tyypeittäin.</li>
+        <li>Tallennustiedot sisältävät levyn, koon, SMART-tilan, osiointitavan ja taltiokohtaiset tiedot.</li>
+        <li>Laitteet merkitään roolin mukaan: asema, äänilaite, syöttölaite, kamera, verkkolaite ja muita.</li>
+        <li>PlugScope toimii valikkorivillä: napsautus vasemmalla avaa ponnahdusikkunan ja napsautus oikealla valinnat. Voit kiinnittää sen auki, näyttää tai piilottaa kaaviot, näyttää keskittimet ja väylät, lisätä kuvakkeeseen valinnaisen oranssin tai punaisen tilapisteen sekä käynnistää sen kirjautumisen yhteydessä.</li>
+        <li>Vie raportti -valinta oikean napsautuksen valikossa tallentaa tilannekuvan topologiasta, virrasta, heikentyneistä yhteyksistä ja viimeaikaisesta historiasta JSON- tai Markdown-muodossa.</li>
+        <li>PlugScope on käytettävissä 22 kielellä, mukaan lukien arabia, jota luetaan oikealta vasemmalle.</li>
+      </ul>
+
+      <h3>Yksityisyys</h3>
+      <p>PlugScope lukee laitetiedot paikallisesti system_profiler-työkalun ja IOKitin kautta. Mitään ei lähetetä minnekään, eikä tilejä, mainoksia tai seurantaa ole.</p>
+
+      <h3>Kertaosto</h3>
+      <p>PlugScope Täysi käyttöoikeus on kertaosto ilman tilausta. Se tukee Perhejakoa.</p>
+
+      <h3>Tehty valikkoriville</h3>
+      <ul>
+        <li>Macin valikkorivillä toimiva natiivi apuohjelma</li>
+        <li>Seuraa järjestelmän vaaleaa tai tummaa ulkoasua</li>
+        <li>Lukee tiedot paikallisesti system_profiler-työkalun ja IOKitin kautta, ilman tiliä, mainoksia tai seurantaa</li>
+        <li>Kiinnitä ponnahdusikkuna auki, näytä tai piilota kaaviot ja käynnistä kirjautumisen yhteydessä</li>
+      </ul>
+      <p><small>Huom: macOS ei tarjoa laitekohtaisia tavulaskureita itse USB- ja Thunderbolt-liikenteelle, joten siirtonopeus- ja keskittimen kaistanleveysluvut kuvaavat levyn luku- ja kirjoitusaktiivisuutta, ei raakaa väyläliikennettä.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Tuki</h2>
+      <p>Jos tarvitset apua, haluat ilmoittaa viasta tai kysyä ostoksestasi, lähetä meille sähköpostia: <a href="#" data-email="contact|gitc.digital">Näytä sähköposti</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

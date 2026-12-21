@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS向けPlugScope: メニューバーでUSBとThunderboltのトポロジを確認</title>
+  <meta name="description" content="MacのUSBとThunderboltのデバイスをメニューバーに表示し、電力バジェット、リンク速度、共有ハブの帯域、ライブのディスクスループットも確認できます。リンク速度の低下や、切断を繰り返すデバイスを検出します。" />
+  <meta name="keywords" content="ハブ, ケーブル, 電力, ドック, 転送速度, SSD, 周辺機器, SMART, メニューバー, USB4" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/ja/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/ja/" />
+  <meta property="og:title" content="macOS向けPlugScope: メニューバーでUSBとThunderboltのトポロジを確認" />
+  <meta property="og:description" content="MacのUSBとThunderboltのデバイスをメニューバーに表示し、電力バジェット、リンク速度、ライブのディスクスループットも確認できます。" />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScopeアプリのアイコン" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="ja_JP" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/ja/" />
+  <meta name="twitter:title" content="macOS向けPlugScope: メニューバーでUSBとThunderboltのトポロジを確認" />
+  <meta name="twitter:description" content="MacのUSBとThunderboltのデバイスをメニューバーに表示し、電力バジェット、リンク速度、ライブのディスクスループットも確認できます。" />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScopeアプリのアイコン" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope ホーム">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="メインナビゲーション">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">メニュー</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"./","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="ja"></div>
+      <button class="theme-toggle" aria-label="テーマを変更" title="テーマを変更"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScopeアプリのアイコン" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>macOS向けPlugScope</h1>
+        <p class="product-lead">PlugScopeは、MacのUSBとThunderboltのトポロジ(バス、ハブ、デバイス、接続中のストレージ)をメニューバーから確認でき、電力バジェット、リンク速度、ライブのディスクスループットも表示します。</p>
+
+        <ul class="product-highlights">
+          <li>メニューバーでライブのUSB/Thunderboltトポロジを表示</li>
+          <li>色分けされた電力バジェットメーターと超過アラート</li>
+          <li>性能の低いケーブルやポートによるリンク速度低下を検出</li>
+          <li>切断の診断: 接続、切断、リンク変化の履歴と、切断を繰り返すデバイスへの警告</li>
+          <li>各ハブの先にあるデバイスの共有ハブ帯域</li>
+          <li>ディスクの読み込み/書き込みスループットと、任意で表示できる推移グラフ</li>
+          <li>Thunderbolt / USB4のバス、モード、リンク速度の詳細</li>
+          <li>22言語に対応。右から左に読むアラビア語も含まれます</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">7日間無料、その後は買い切り: PlugScope フルアクセスにはすべての機能が含まれ、サブスクリプションはありません。</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="macOSでのPlugScopeのスクリーンショット">
+        <h2 class="product-shot-title">スクリーンショット</h2>
+        <p class="product-shot-lead">ウェブサイトのテーマに合わせて切り替わる、ライトとダークのスクリーンショットを掲載しています。</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOSのスクリーンショット">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ja/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ja/plugscope-overview-light.webp" alt="macOSでのUSBとThunderboltのトポロジの概要" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USBとThunderboltのトポロジ: すべてのバス、ハブ、デバイス。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOSのスクリーンショット">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ja/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ja/plugscope-alerts-light.webp" alt="macOSでの電力とリンクのアラート" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>バジェットを超過したハブとリンク速度の低下を通知します。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOSのスクリーンショット">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ja/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ja/plugscope-thunderbolt-light.webp" alt="macOSでのThunderboltとUSB4のバスの詳細" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>ThunderboltとUSB4のリンク速度、モード、ファブリック。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOSのスクリーンショット">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ja/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ja/plugscope-history-light.webp" alt="macOSでの接続、切断、リンク変更の履歴" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>接続、切断、リンク変更を時刻つきで記録。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">機能</h2>
+      <p>最近のMacでは、限られた数のポートにドック、SSD、オーディオインターフェイス、カメラ、カードリーダー、ディスプレイなど多くの機器をつなぎます。ドライブが何度も切断される、ハブがすべてに電力を供給できない、ケーブルが気づかないうちに低速でネゴシエートされるといった場合、原因は目に見えないことがほとんどです。PlugScopeは、各デバイスの消費電力とネゴシエートされたリンク速度を表示します。</p>
+      <ul>
+        <li>ホストコントローラ、ハブ、デバイスを、グループ化された折りたたみ可能なUSBトポロジのリストで表示します。</li>
+        <li>色分けされた電力バジェットメーター(緑、アンバー、赤)が、各デバイスの消費電力を利用可能なバジェットと比べて示します。使用量/バジェット(mA)とパーセンテージも表示します。</li>
+        <li>電力アラートは、バジェットを超過したハブや電力不足のデバイスを、切断の原因になる前に警告表示します。</li>
+        <li>リンク速度低下の検出は、対応速度より低いリンク速度になっているUSBデバイス(例: 20 Gb/s対応のSSDが480 Mb/sでリンク)と、40 Gb/s未満でリンクしているThunderbolt 3または4デバイスを見つけるので、ケーブルやポートを確認できます。低速なUSBデバイスを接続すると通知が届きます。</li>
+        <li>切断の診断は、接続、切断、リンク変化の履歴を記録し、その変化がMacのスリープ解除後またはスリープ中に検出されたものかも示します。1時間に3回以上切断されたデバイスには、カード上の警告と通知が表示されます。</li>
+        <li>共有ハブの帯域は、ハブの先にあるデバイスに、共有しているハブのリンクとそれを使う他のデバイスの数を表示し、ディスクアクティビティがその大半を占めると警告します。</li>
+        <li>ディスクスループットは、ストレージデバイスの読み込み/書き込み速度をIOKitからサンプリングして表示します。推移グラフも任意で表示できます。</li>
+        <li>Thunderbolt / USB4の詳細には、バスごとのステータス、リンク速度、モード(TB3/TB4/USB4)、LCバージョン、スイッチのUID/バージョン、ベンダID/デバイスIDが含まれます。</li>
+        <li>ダッシュボードの概要には、デバイス数、合計消費電力、最速のUSBとThunderboltのリンク、種類別の内訳が表示されます。</li>
+        <li>ストレージの詳細には、ディスク、サイズ、SMARTステータス、パーティション方式、ボリュームごとの情報が含まれます。</li>
+        <li>デバイスには役割のタグが付きます(ドライブ、オーディオ、入力、カメラ、ネットワークなど)。</li>
+        <li>PlugScopeはメニューバーに常駐します。左クリックでポップオーバ、右クリックでオプションを表示します。開いたまま固定、グラフの表示切り替え、ハブとバスの表示、アイコンへのオレンジまたは赤のステータスドット(任意)、ログイン時の起動に対応しています。</li>
+        <li>レポートを書き出す(右クリックメニュー)は、トポロジ、電力、リンク速度の低下、最近の履歴のスナップショットをJSONまたはMarkdownで保存します。</li>
+        <li>PlugScopeは22言語に対応しています。右から左に読むアラビア語も含まれます。</li>
+      </ul>
+
+      <h3>プライバシー</h3>
+      <p>PlugScopeは、system_profilerとIOKitを通じてデバイス情報をローカルで読み取ります。何もアップロードされず、アカウント、広告、トラッカーもありません。</p>
+
+      <h3>買い切り</h3>
+      <p>PlugScope フルアクセスは、サブスクリプションなしの1回限りの買い切りです。ファミリー共有に対応しています。</p>
+
+      <h3>メニューバーのために設計</h3>
+      <ul>
+        <li>macOSネイティブのメニューバーユーティリティ</li>
+        <li>システムの外観に合わせてライトモードとダークモードに対応</li>
+        <li>system_profilerとIOKitでローカルに読み取り、アカウント、広告、トラッキングはありません</li>
+        <li>ポップオーバを開いたまま固定、グラフの表示切り替え、ログイン時の起動</li>
+      </ul>
+      <p><small>注: macOSには、USB/Thunderbolt通信そのものについてデバイスごとのバイトカウンタがないため、スループットとハブ帯域の値はディスクの読み込み/書き込みアクティビティを反映したもので、バス上の生のトラフィックではありません。</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">サポート</h2>
+      <p>ヘルプ、不具合の報告、購入に関するご質問は、メールでご連絡ください： <a href="#" data-email="contact|gitc.digital">メールアドレスを表示</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

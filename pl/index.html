@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope dla macOS: topologia USB i Thunderbolt na pasku menu</title>
+  <meta name="description" content="Pokazuje urządzenia USB i Thunderbolt w komputerze Mac na pasku menu, z budżetami zasilania, prędkościami łączy, wspólnym pasmem koncentratorów i przepustowością dysków na żywo. Oznacza spowolnione łącza i urządzenia, które wciąż się odłączają." />
+  <meta name="keywords" content="USB4, kabel, koncentrator, hub, dysk, SSD, zasilanie, port, pasek menu, urządzenia, prędkość, SMART, Mac" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/pl/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/pl/" />
+  <meta property="og:title" content="PlugScope dla macOS: topologia USB i Thunderbolt na pasku menu" />
+  <meta property="og:description" content="Pokazuje urządzenia USB i Thunderbolt w komputerze Mac na pasku menu, z budżetami zasilania, prędkościami łączy i przepustowością dysków na żywo." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="Ikona aplikacji PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="pl_PL" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/pl/" />
+  <meta name="twitter:title" content="PlugScope dla macOS: topologia USB i Thunderbolt na pasku menu" />
+  <meta name="twitter:description" content="Pokazuje urządzenia USB i Thunderbolt w komputerze Mac na pasku menu, z budżetami zasilania, prędkościami łączy i przepustowością dysków na żywo." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="Ikona aplikacji PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="Strona główna PlugScope">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Nawigacja główna">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Menu</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"./","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="pl"></div>
+      <button class="theme-toggle" aria-label="Przełącz motyw" title="Przełącz motyw"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="Ikona aplikacji PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope dla macOS</h1>
+        <p class="product-lead">PlugScope pokazuje z paska menu topologię USB i Thunderbolt w komputerze Mac (magistrale, koncentratory, urządzenia i podłączone dyski), razem z budżetami zasilania, prędkościami łączy i przepustowością dysków na żywo.</p>
+
+        <ul class="product-highlights">
+          <li>Topologia USB i Thunderbolt na żywo na pasku menu</li>
+          <li>Kolorowe mierniki budżetu zasilania z alertami o przekroczeniu</li>
+          <li>Wykrywanie spowolnionych łączy przez słabe kable i porty</li>
+          <li>Diagnoza odłączeń: historia podłączeń, odłączeń i zmian łącza, z ostrzeżeniem dla urządzenia, które wciąż się odłącza</li>
+          <li>Wspólne pasmo koncentratora dla urządzeń za każdym koncentratorem</li>
+          <li>Przepustowość odczytu i zapisu dysków z opcjonalnym wykresem w czasie</li>
+          <li>Szczegóły magistrali, trybu i prędkości łącza Thunderbolt / USB4</li>
+          <li>22 języki, w tym arabski, który czyta się od prawej do lewej</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Przez 7 dni za darmo, potem zakup jednorazowy: PlugScope Pełny dostęp obejmuje wszystkie funkcje, bez subskrypcji.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="Zrzuty ekranu PlugScope dla macOS">
+        <h2 class="product-shot-title">Zrzuty ekranu</h2>
+        <p class="product-shot-lead">Zawiera jasne i ciemne zrzuty ekranu, które zmieniają się razem z motywem strony.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Zrzut ekranu macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pl/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pl/plugscope-overview-light.webp" alt="Przegląd topologii USB i Thunderbolt w macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Topologia USB i Thunderbolt: każda magistrala, koncentrator i urządzenie.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Zrzut ekranu macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pl/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pl/plugscope-alerts-light.webp" alt="Alerty zasilania i łączy w macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Alerty o koncentratorach z przekroczonym budżetem i spowolnionych łączach.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Zrzut ekranu macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pl/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pl/plugscope-thunderbolt-light.webp" alt="Szczegóły magistrali Thunderbolt i USB4 w macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Prędkość łącza, tryb i fabric Thunderbolt oraz USB4.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Zrzut ekranu macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/pl/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/pl/plugscope-history-light.webp" alt="Historia podłączeń, odłączeń i zmian łącza w macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Podłączenia, odłączenia i zmiany łącza, każde z godziną.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Funkcje</h2>
+      <p>W nowoczesnych komputerach Mac kilka portów obsługuje bardzo dużo sprzętu: stacje dokujące, dyski SSD, interfejsy audio, kamery, czytniki kart, wyświetlacze. Gdy dysk wciąż się odłącza, koncentrator nie jest w stanie zasilić wszystkiego albo kabel po cichu uzgadnia wolniejsze łącze, przyczyny zwykle nie widać. PlugScope pokazuje pobór prądu i uzgodnioną prędkość łącza każdego urządzenia.</p>
+      <ul>
+        <li>Kontrolery hosta, koncentratory i urządzenia pojawiają się na zgrupowanej, zwijanej liście topologii USB.</li>
+        <li>Kolorowy miernik budżetu zasilania (zielony, bursztynowy, czerwony) pokazuje pobór prądu każdego urządzenia na tle dostępnego budżetu, z wartościami użyte / budżet w mA i procentem.</li>
+        <li>Ostrzeżenia o zasilaniu oznaczają koncentratory z przekroczonym budżetem i niedostatecznie zasilane urządzenia, zanim spowodują odłączenia.</li>
+        <li>Wykrywanie spowolnionych łączy wychwytuje urządzenie USB połączone wolniej, niż obsługuje (np. dysk SSD 20 Gb/s połączony z prędkością 480 Mb/s) oraz urządzenie Thunderbolt 3 lub 4 połączone poniżej 40 Gb/s, żebyś mógł sprawdzić kabel lub port. Podłączenie wolnego urządzenia USB wysyła powiadomienie.</li>
+        <li>Diagnoza odłączeń prowadzi historię podłączeń, odłączeń i zmian łącza, która zaznacza, kiedy zmianę zauważono po wybudzeniu komputera Mac lub podczas uśpienia. Urządzenie, które odłącza się trzy lub więcej razy w ciągu godziny, dostaje ostrzeżenie na swojej karcie i powiadomienie.</li>
+        <li>Wspólne pasmo koncentratora pokazuje przy urządzeniach za koncentratorem współdzielone łącze koncentratora i liczbę innych urządzeń, które z niego korzystają, a gdy aktywność dysków zajmuje większość tego łącza, ostrzega.</li>
+        <li>Przepustowość dysku pokazuje szybkość odczytu i zapisu urządzeń pamięci masowej, próbkowaną przez IOKit, z opcjonalnym wykresem w czasie.</li>
+        <li>Szczegóły Thunderbolt / USB4 obejmują stan każdej magistrali, prędkość łącza, tryb (TB3/TB4/USB4), wersję LC, UID i wersję przełącznika oraz identyfikatory dostawcy i urządzenia.</li>
+        <li>Podsumowanie pokazuje liczbę urządzeń, łączny pobór prądu, najszybsze łącza USB i Thunderbolt oraz podział według typu.</li>
+        <li>Dane o dyskach obejmują dysk, rozmiar, stan SMART, schemat partycji i szczegóły każdego woluminu.</li>
+        <li>Urządzenia są oznaczone rolą: dysk, audio, urządzenie wejściowe, kamera, sieć i inne.</li>
+        <li>PlugScope działa na pasku menu: kliknięcie lewym przyciskiem otwiera okienko, a prawym opcje. Możesz przypiąć je jako otwarte, przełączać wykresy, pokazywać koncentratory i magistrale, dodać do ikony opcjonalną pomarańczową lub czerwoną kropkę stanu oraz uruchamiać przy logowaniu.</li>
+        <li>Polecenie Eksportuj raport w menu prawego przycisku zapisuje zrzut topologii, zasilania, spowolnionych łączy i ostatniej historii jako JSON lub Markdown.</li>
+        <li>PlugScope jest dostępny w 22 językach, w tym w arabskim, który czyta się od prawej do lewej.</li>
+      </ul>
+
+      <h3>Prywatność</h3>
+      <p>PlugScope odczytuje informacje o urządzeniach lokalnie przez system_profiler i IOKit. Nic nie jest wysyłane, nie ma kont, reklam ani mechanizmów śledzących.</p>
+
+      <h3>Zakup jednorazowy</h3>
+      <p>PlugScope Pełny dostęp to jeden zakup jednorazowy bez subskrypcji. Obsługuje Udostępnianie rodzinne.</p>
+
+      <h3>Stworzony dla paska menu</h3>
+      <ul>
+        <li>Natywne narzędzie macOS na pasku menu</li>
+        <li>Podąża za jasnym i ciemnym wyglądem systemu</li>
+        <li>Odczytuje dane lokalnie przez system_profiler i IOKit, bez konta, reklam i śledzenia</li>
+        <li>Przypnij okienko jako otwarte, przełączaj wykresy i uruchamiaj przy logowaniu</li>
+      </ul>
+      <p><small>Uwaga: macOS nie udostępnia liczników bajtów dla poszczególnych urządzeń dla samego ruchu USB/Thunderbolt, więc wartości przepustowości i pasma koncentratora odzwierciedlają aktywność odczytu i zapisu dysków, a nie surowy ruch na magistrali.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Pomoc</h2>
+      <p>Jeśli potrzebujesz pomocy, chcesz zgłosić błąd lub masz pytanie o zakup, napisz do nas: <a href="#" data-email="contact|gitc.digital">Pokaż adres e-mail</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

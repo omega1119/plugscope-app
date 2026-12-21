@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope لنظام macOS: طوبولوجيا USB وThunderbolt في شريط القوائم</title>
+  <meta name="description" content="يعرض أجهزة USB وThunderbolt في جهاز Mac داخل شريط القوائم، مع ميزانيات الطاقة وسرعات الوصلات وعرض النطاق الترددي المشترك للموزع ومعدل نقل القرص المباشر. ينبّه إلى الوصلات المتدنية السرعة والأجهزة التي تنفصل مرارًا." />
+  <meta name="keywords" content="USB4, USB-C, كبل, موزع, طاقة, منفذ, سرعة, قرص, SSD, ماك, محرك, تخزين, هارد" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/ar/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/ar/" />
+  <meta property="og:title" content="PlugScope لنظام macOS: طوبولوجيا USB وThunderbolt في شريط القوائم" />
+  <meta property="og:description" content="يعرض أجهزة USB وThunderbolt في جهاز Mac داخل شريط القوائم، مع ميزانيات الطاقة وسرعات الوصلات ومعدل نقل القرص المباشر." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="أيقونة تطبيق PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="ar_SA" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/ar/" />
+  <meta name="twitter:title" content="PlugScope لنظام macOS: طوبولوجيا USB وThunderbolt في شريط القوائم" />
+  <meta name="twitter:description" content="يعرض أجهزة USB وThunderbolt في جهاز Mac داخل شريط القوائم، مع ميزانيات الطاقة وسرعات الوصلات ومعدل نقل القرص المباشر." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="أيقونة تطبيق PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="الصفحة الرئيسية لـ PlugScope">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="التنقل الرئيسي">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">القائمة</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"./","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="ar"></div>
+      <button class="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="أيقونة تطبيق PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope لنظام macOS</h1>
+        <p class="product-lead">يرسم PlugScope خريطة لطوبولوجيا USB وThunderbolt في جهاز Mac (النواقل والموزعات والأجهزة ووسائط التخزين المتصلة) من شريط القوائم، مع ميزانيات الطاقة وسرعات الوصلات ومعدل نقل القرص المباشر.</p>
+
+        <ul class="product-highlights">
+          <li>طوبولوجيا USB وThunderbolt المباشرة في شريط القوائم</li>
+          <li>مقاييس ميزانية الطاقة المرمّزة بالألوان مع تنبيهات تجاوز الميزانية</li>
+          <li>اكتشاف الوصلات المتدنية السرعة الناتجة عن كبلات ومنافذ ضعيفة الأداء</li>
+          <li>تشخيص الانفصال: سجل للتوصيل والفصل وتغيّر الوصلة، مع تحذير للجهاز الذي ينفصل مرارًا</li>
+          <li>عرض النطاق الترددي المشترك للموزع للأجهزة الموصولة خلف كل موزع</li>
+          <li>معدل قراءة القرص وكتابته مع رسم بياني اختياري عبر الزمن</li>
+          <li>تفاصيل ناقل Thunderbolt / USB4 ووضعه وسرعة الوصلة</li>
+          <li>22 لغة، منها العربية التي تُقرأ من اليمين إلى اليسار</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">مجاني لمدة 7 أيام، ثم عملية شراء لمرة واحدة: يتضمن PlugScope الوصول الكامل جميع الميزات، بلا اشتراك.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="لقطات شاشة PlugScope لنظام macOS">
+        <h2 class="product-shot-title">لقطات الشاشة</h2>
+        <p class="product-shot-lead">تشمل لقطات فاتحة وداكنة تتبع مظهر الموقع.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="لقطة شاشة macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ar/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ar/plugscope-overview-light.webp" alt="نظرة عامة على طوبولوجيا USB وThunderbolt في macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>طوبولوجيا USB وThunderbolt: كل ناقل وموزع وجهاز.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="لقطة شاشة macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ar/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ar/plugscope-alerts-light.webp" alt="تنبيهات الطاقة والوصلات في macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>تنبيهات للموزعات التي تجاوزت الميزانية والوصلات المتدنية السرعة.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="لقطة شاشة macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ar/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ar/plugscope-thunderbolt-light.webp" alt="تفاصيل ناقل Thunderbolt وUSB4 في macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>سرعة وصلة Thunderbolt وUSB4 ووضعها وبنيتها.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="لقطة شاشة macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ar/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ar/plugscope-history-light.webp" alt="سجل أحداث التوصيل والفصل وتغيّر الوصلة في macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>كل توصيل وفصل وتغير في الوصلة، مع وقت كل حدث.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">الميزات</h2>
+      <p>تشغّل أجهزة Mac الحديثة الكثير من الأجهزة عبر عدد قليل من المنافذ: محطات الإرساء وSSD وواجهات الصوت والكاميرات وقارئات البطاقات والشاشات. وعندما ينفصل محرك أقراص باستمرار، أو لا يستطيع موزع تزويد كل شيء بالطاقة، أو يتفاوض كبل بصمت على وصلة أبطأ، يكون السبب غالبًا غير مرئي. يعرض PlugScope استهلاك الطاقة وسرعة الوصلة المتفاوض عليها لكل جهاز.</p>
+      <ul>
+        <li>تظهر وحدات التحكم المضيفة والموزعات والأجهزة في قائمة طوبولوجيا USB مجمّعة وقابلة للطي.</li>
+        <li>يعرض مقياس ميزانية الطاقة المرمّز بالألوان (أخضر وكهرماني وأحمر) استهلاك كل جهاز مقارنةً بالميزانية المتاحة، مع المستهلك من الميزانية بوحدة mA والنسبة المئوية.</li>
+        <li>تميّز تنبيهات الطاقة الموزعات التي تجاوزت الميزانية والأجهزة ذات الطاقة غير الكافية قبل أن تتسبب في حالات فصل.</li>
+        <li>يرصد اكتشاف الوصلات المتدنية السرعة جهاز USB موصولًا بسرعة أقل من السرعة التي يدعمها (مثل SSD بسرعة 20 Gb/s موصول بسرعة 480 Mb/s) وجهاز Thunderbolt 3 أو 4 موصولًا بسرعة أقل من 40 Gb/s، لتتحقق من الكبل أو المنفذ. يظهر إشعار عند توصيل جهاز USB بطيء.</li>
+        <li>يحتفظ تشخيص الانفصال بسجل للتوصيل والفصل وتغيّر الوصلة، يوضح ما إذا لوحظ التغيير بعد الاستيقاظ أو أثناء سكون جهاز Mac. الجهاز الذي ينفصل ثلاث مرات أو أكثر خلال ساعة يحصل على تحذير في بطاقته وعلى إشعار.</li>
+        <li>تعرض ميزة عرض النطاق الترددي المشترك للموزع، للأجهزة الموصولة خلف موزع، وصلة الموزع التي تتشاركها وعدد الأجهزة الأخرى التي تستخدمها، وتحذّر عندما يملأ نشاط القرص معظمها.</li>
+        <li>يعرض معدل نقل القرص معدلات القراءة/الكتابة لأجهزة التخزين، مأخوذة من IOKit، مع رسم بياني اختياري لمعدل النقل عبر الزمن.</li>
+        <li>تشمل تفاصيل Thunderbolt / USB4 حالة كل ناقل، وسرعة الوصلة، والوضع (TB3/TB4/USB4)، وإصدار LC، وUID المبدّل وإصداره، ومعرّفات المورد والجهاز.</li>
+        <li>يعرض ملخص لوحة المعلومات عدد الأجهزة وإجمالي استهلاك الطاقة وأسرع وصلات USB وThunderbolt وتفصيلًا حسب النوع.</li>
+        <li>تشمل تفاصيل التخزين القرص والحجم وحالة SMART ومخطط التقسيم ومعلومات كل وحدة تخزين.</li>
+        <li>توسم الأجهزة بحسب دورها: تخزين وصوت وإدخال وكاميرا وشبكة وغيرها.</li>
+        <li>يعمل PlugScope من شريط القوائم: انقر بزر الماوس الأيسر لفتح النافذة المنبثقة وبالأيمن لعرض الخيارات. يمكنك تثبيته مفتوحًا، وتبديل الرسوم البيانية، وإظهار الموزعات والنواقل، وإضافة نقطة حالة برتقالية أو حمراء اختيارية إلى الأيقونة، وتشغيله عند تسجيل الدخول.</li>
+        <li>يحفظ خيار تصدير التقرير في قائمة النقر بزر الماوس الأيمن لقطة من الطوبولوجيا والطاقة والوصلات المتدنية السرعة والسجل الأخير بصيغة JSON أو Markdown.</li>
+        <li>يتوفر PlugScope بـ 22 لغة، منها العربية التي تُقرأ من اليمين إلى اليسار.</li>
+      </ul>
+
+      <h3>الخصوصية</h3>
+      <p>يقرأ PlugScope معلومات الأجهزة محليًا عبر system_profiler وIOKit. لا يُرفع أي شيء، ولا توجد حسابات أو إعلانات أو أدوات تتبع.</p>
+
+      <h3>شراء لمرة واحدة</h3>
+      <p>PlugScope الوصول الكامل عملية شراء واحدة لمرة واحدة بلا اشتراك، ويدعم المشاركة العائلية.</p>
+
+      <h3>مصمم لشريط القوائم</h3>
+      <ul>
+        <li>أداة أصلية لشريط قوائم macOS</li>
+        <li>يتكيف مع الوضعين الفاتح والداكن وفق مظهر النظام</li>
+        <li>يقرأ المعلومات محليًا عبر system_profiler وIOKit، بلا حساب ولا إعلانات ولا تتبع</li>
+        <li>ثبّت النافذة المنبثقة مفتوحة، وبدّل الرسوم البيانية، وشغّل التطبيق عند تسجيل الدخول</li>
+      </ul>
+      <p><small>ملاحظة: لا يوفّر macOS عدّادات بايت لكل جهاز لحركة USB وThunderbolt نفسها، لذا فإن أرقام معدل النقل وعرض النطاق الترددي للموزع تعكس نشاط قراءة القرص وكتابته، لا حركة الناقل الخام.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">الدعم</h2>
+      <p>للمساعدة أو للإبلاغ عن مشكلة أو للاستفسار عن عملية الشراء، راسلنا عبر البريد الإلكتروني: <a href="#" data-email="contact|gitc.digital">إظهار البريد الإلكتروني</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>適用於 macOS 的 PlugScope：選單列中的 USB 和 Thunderbolt 拓撲</title>
+  <meta name="description" content="在選單列中顯示你 Mac 的 USB 和 Thunderbolt 裝置，並提供供電預算、連結速度、集線器共用頻寬和即時磁碟傳輸量。標示連結降級和反覆中斷連線的裝置。" />
+  <meta name="keywords" content="雷靂, USB4, 集線器, 擴充座, 線材, 供電, 讀寫速度, 硬碟, SSD, 連接埠, 選單列, Mac" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/zh-hant/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/zh-hant/" />
+  <meta property="og:title" content="適用於 macOS 的 PlugScope：選單列中的 USB 和 Thunderbolt 拓撲" />
+  <meta property="og:description" content="在選單列中顯示你 Mac 的 USB 和 Thunderbolt 裝置，並提供供電預算、連結速度和即時磁碟傳輸量。" />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope App 圖像" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="zh_TW" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/zh-hant/" />
+  <meta name="twitter:title" content="適用於 macOS 的 PlugScope：選單列中的 USB 和 Thunderbolt 拓撲" />
+  <meta name="twitter:description" content="在選單列中顯示你 Mac 的 USB 和 Thunderbolt 裝置，並提供供電預算、連結速度和即時磁碟傳輸量。" />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope App 圖像" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope 首頁">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="主導覽">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">選單</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"./","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="zh-hant"></div>
+      <button class="theme-toggle" aria-label="切換主題" title="切換主題"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope App 圖像" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>適用於 macOS 的 PlugScope</h1>
+        <p class="product-lead">PlugScope 在選單列中繪製你 Mac 的 USB 和 Thunderbolt 拓撲（匯流排、集線器、裝置和已連接的儲存裝置），並顯示供電預算、連結速度和即時磁碟傳輸量。</p>
+
+        <ul class="product-highlights">
+          <li>選單列中的即時 USB 和 Thunderbolt 拓撲</li>
+          <li>彩色供電預算計，超出預算時發出警示</li>
+          <li>偵測因低效能線材和連接埠造成的連結降級</li>
+          <li>中斷連線診斷：連接、中斷連線和連結變更的歷史記錄，並對反覆中斷連線的裝置發出警告</li>
+          <li>集線器共用頻寬，涵蓋每個集線器後方的裝置</li>
+          <li>磁碟讀寫傳輸量，可選擇顯示隨時間變化的圖表</li>
+          <li>Thunderbolt / USB4 匯流排、模式和連結速度詳細資訊</li>
+          <li>支援 22 種語言，包含由右至左閱讀的阿拉伯文</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">免費使用 7 天，之後一次性購買：PlugScope 完整取用權限包含所有功能，無需訂閱。</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="適用於 macOS 的 PlugScope 螢幕截圖">
+        <h2 class="product-shot-title">螢幕截圖</h2>
+        <p class="product-shot-lead">包含淺色和深色螢幕截圖，會跟隨網站主題切換。</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 螢幕截圖">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hant/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hant/plugscope-overview-light.webp" alt="macOS 上的 USB 和 Thunderbolt 拓撲總覽" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB 和 Thunderbolt 拓撲：每個匯流排、集線器和裝置。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 螢幕截圖">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hant/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hant/plugscope-alerts-light.webp" alt="macOS 上的供電和連結警示" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>針對超出預算的集線器和連結降級的警示。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 螢幕截圖">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hant/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hant/plugscope-thunderbolt-light.webp" alt="macOS 上的 Thunderbolt 和 USB4 匯流排詳細資訊" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt 和 USB4 的連結速度、模式和 fabric。</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 螢幕截圖">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/zh-hant/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/zh-hant/plugscope-history-light.webp" alt="macOS 上的連接、中斷連線和連結變更歷史記錄" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>每次連接、中斷連線和連結變更，都附有時間。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">功能</h2>
+      <p>現代 Mac 透過寥寥幾個連接埠連接大量裝置：擴充座、SSD、音訊介面、攝影機、讀卡機、顯示器。儲存裝置一直中斷連線、集線器無法為所有裝置供電，或線材悄悄協商出較低的連結速度時，原因通常看不見。PlugScope 會顯示每個裝置的耗電量和協商得到的連結速度。</p>
+      <ul>
+        <li>主機控制器、集線器和裝置會顯示在分組、可收合的 USB 拓撲列表中。</li>
+        <li>彩色供電預算計（綠色、琥珀色、紅色）顯示每個裝置的耗電量與可用預算之比，並標示已用 / 預算 mA 和百分比。</li>
+        <li>供電警示會在超出預算的集線器和供電不足的裝置造成中斷連線之前將其標示出來。</li>
+        <li>連結降級偵測會找出連結速度低於其所支援速度的 USB 裝置（例如 20 Gb/s 的 SSD 連結速度僅為 480 Mb/s），以及連結速度低於 40 Gb/s 的 Thunderbolt 3 或 4 裝置，方便你檢查線材或連接埠。接上低速 USB 裝置時會傳送通知。</li>
+        <li>中斷連線診斷會保留連接、中斷連線和連結變更的歷史記錄，並註明某項變更是在 Mac 喚醒後還是睡眠期間發現的。一小時內中斷連線三次或更多次的裝置，其卡片上會顯示警告並傳送通知。</li>
+        <li>集線器共用頻寬會為集線器後方的裝置顯示它們共用的集線器連結，以及還有多少其他裝置在使用它，並在磁碟活動佔滿大部分頻寬時發出警告。</li>
+        <li>磁碟傳輸量顯示儲存裝置的讀寫速率，取樣自 IOKit，可選擇顯示傳輸量隨時間變化的圖表。</li>
+        <li>Thunderbolt / USB4 詳細資訊包括每個匯流排的狀態、連結速度、模式（TB3/TB4/USB4）、LC 版本、switch UID/版本，以及供應商 ID 和裝置 ID。</li>
+        <li>儀表板摘要顯示裝置數量、總耗電量、最快的 USB 和 Thunderbolt 連結，以及依類型的分類統計。</li>
+        <li>儲存資訊包括磁碟、容量、SMART 狀態、分割區配置和每個檔案卷宗的詳細資訊。</li>
+        <li>裝置依角色標註：儲存、音訊、輸入、攝影機、網路等。</li>
+        <li>PlugScope 常駐選單列：按一下左鍵開啟彈出式視窗，按一下右鍵顯示選項。你可以將其釘選保持開啟、切換圖表、顯示集線器和匯流排、為圖像加上可選的橘色或紅色狀態圓點，以及在登入時開啟。</li>
+        <li>輸出報告（右鍵選單）會將拓樸、供電、連結降級和最近的歷史記錄快照儲存為 JSON 或 Markdown。</li>
+        <li>PlugScope 支援 22 種語言，包含由右至左閱讀的阿拉伯文。</li>
+      </ul>
+
+      <h3>隱私</h3>
+      <p>PlugScope 透過 system_profiler 和 IOKit 在本機讀取裝置資訊。不會上傳任何內容，也沒有帳號、廣告或追蹤器。</p>
+
+      <h3>一次性購買</h3>
+      <p>PlugScope 完整取用權限為一次性購買，無需訂閱，支援家人共享。</p>
+
+      <h3>為選單列而生</h3>
+      <ul>
+        <li>原生 macOS 選單列工具</li>
+        <li>跟隨系統外觀，支援淺色和深色模式</li>
+        <li>透過 system_profiler 和 IOKit 在本機讀取，沒有帳號、廣告和追蹤</li>
+        <li>釘選彈出式視窗保持開啟、切換圖表，以及在登入時開啟</li>
+      </ul>
+      <p><small>注意：macOS 不提供 USB/Thunderbolt 流量本身的單一裝置位元組計數器，因此傳輸量和集線器頻寬數據反映的是磁碟讀寫活動，而不是原始匯流排流量。</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">支援</h2>
+      <p>如需協助、回報問題或詢問購買事宜，請寄電子郵件給我們： <a href="#" data-email="contact|gitc.digital">顯示電子郵件地址</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

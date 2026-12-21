@@ -43,11 +43,10 @@ dropping it, so numbering and cross-references stay identical across sites.
 
 Describe what the site does today, not what is planned. Check before writing:
 
-- **Analytics.** Say the site uses Google Analytics only if the Google Analytics
-  `<script src>` is in the page head. If the cookie banner is present but no tag is
-  loaded, say that analytics is not currently active and that if it is switched on it
-  will run only after the visitor accepts the banner and this policy will be updated.
-  Never describe analytics, cookies or data that the site does not use.
+- **Analytics.** Check whether `main.js` loads the Google Analytics tag after consent.
+  If it does, say that analytics runs only after the visitor accepts the banner. If
+  the tag is never loaded, say that analytics is not currently active. Never describe
+  analytics, cookies or data that the site does not use.
 - **Hosting.** All sites are hosted on GitHub Pages, which may process technical data
   such as IP addresses. Say so in sections 2 and 5 and name GitHub in section 7.
 - **Local storage.** Cookie choice and theme preference are stored locally. Say so.

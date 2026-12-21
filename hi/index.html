@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS के लिए PlugScope: मेन्यू बार में USB और Thunderbolt टोपोलॉजी</title>
+  <meta name="description" content="मेन्यू बार में आपके Mac के USB और Thunderbolt डिवाइस दिखाता है, साथ में पावर बजट, लिंक स्पीड, साझा हब बैंडविड्थ और लाइव डिस्क थ्रूपुट। डिग्रेडेड लिंक और बार-बार डिस्कनेक्ट होने वाले डिवाइस पर निशान लगाता है।" />
+  <meta name="keywords" content="USB4, hub, dock, cable, SSD, Mac, हब, केबल, पावर, डिवाइस, ड्राइव" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/hi/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/hi/" />
+  <meta property="og:title" content="macOS के लिए PlugScope: मेन्यू बार में USB और Thunderbolt टोपोलॉजी" />
+  <meta property="og:description" content="मेन्यू बार में आपके Mac के USB और Thunderbolt डिवाइस दिखाता है, साथ में पावर बजट, लिंक स्पीड और लाइव डिस्क थ्रूपुट।" />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope ऐप का आइकन" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="hi_IN" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/hi/" />
+  <meta name="twitter:title" content="macOS के लिए PlugScope: मेन्यू बार में USB और Thunderbolt टोपोलॉजी" />
+  <meta name="twitter:description" content="मेन्यू बार में आपके Mac के USB और Thunderbolt डिवाइस दिखाता है, साथ में पावर बजट, लिंक स्पीड और लाइव डिस्क थ्रूपुट।" />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope ऐप का आइकन" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope होम">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="मुख्य नेविगेशन">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">मेनू</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"./","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="hi"></div>
+      <button class="theme-toggle" aria-label="थीम बदलें" title="थीम बदलें"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope ऐप का आइकन" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>macOS के लिए PlugScope</h1>
+        <p class="product-lead">PlugScope मेन्यू बार से आपके Mac की USB और Thunderbolt टोपोलॉजी (बस, हब, डिवाइस और जुड़ा स्टोरेज) दिखाता है, साथ में पावर बजट, लिंक स्पीड और लाइव डिस्क थ्रूपुट।</p>
+
+        <ul class="product-highlights">
+          <li>मेन्यू बार में लाइव USB और Thunderbolt टोपोलॉजी</li>
+          <li>रंग-कोडित पावर बजट मीटर और बजट से अधिक होने पर अलर्ट</li>
+          <li>कमज़ोर केबल और पोर्ट से बने डिग्रेडेड लिंक की पहचान</li>
+          <li>डिस्कनेक्ट की जाँच: कनेक्ट, डिस्कनेक्ट और लिंक-बदलाव का इतिहास, और बार-बार डिस्कनेक्ट होने वाले डिवाइस के लिए चेतावनी</li>
+          <li>हर हब के पीछे के डिवाइस के लिए साझा हब बैंडविड्थ</li>
+          <li>वैकल्पिक समय-ग्राफ़ के साथ डिस्क रीड/राइट थ्रूपुट</li>
+          <li>Thunderbolt / USB4 बस, मोड और लिंक स्पीड का ब्योरा</li>
+          <li>22 भाषाएँ, जिनमें अरबी भी शामिल है, जो दाएँ से बाएँ पढ़ी जाती है</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">7 दिन मुफ़्त, फिर एक बार की खरीदारी: PlugScope फ़ुल एक्सेस में सभी फ़ीचर शामिल हैं, कोई सब्सक्रिप्शन नहीं।</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="macOS पर PlugScope के स्क्रीनशॉट">
+        <h2 class="product-shot-title">स्क्रीनशॉट</h2>
+        <p class="product-shot-lead">इसमें हल्के और गहरे स्क्रीनशॉट हैं, जो वेबसाइट की थीम का पालन करते हैं।</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS स्क्रीनशॉट">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/hi/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/hi/plugscope-overview-light.webp" alt="macOS पर USB और Thunderbolt टोपोलॉजी का अवलोकन" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB और Thunderbolt टोपोलॉजी: हर बस, हब और डिवाइस।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS स्क्रीनशॉट">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/hi/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/hi/plugscope-alerts-light.webp" alt="macOS पर पावर और लिंक अलर्ट" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>बजट से अधिक हब और डिग्रेडेड लिंक के अलर्ट।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS स्क्रीनशॉट">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/hi/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/hi/plugscope-thunderbolt-light.webp" alt="macOS पर Thunderbolt और USB4 बस का ब्योरा" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt और USB4 की लिंक स्पीड, मोड और फ़ैब्रिक।</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS स्क्रीनशॉट">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/hi/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/hi/plugscope-history-light.webp" alt="macOS पर कनेक्ट होने, डिस्कनेक्ट होने और लिंक बदलने की घटनाओं का इतिहास" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>कनेक्ट, डिस्कनेक्ट और लिंक बदलाव, हर एक का समय।</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">फ़ीचर</h2>
+      <p>आज के Mac कुछ ही पोर्ट पर बहुत कुछ चलाते हैं: डॉक, SSD, ऑडियो इंटरफ़ेस, कैमरा, कार्ड रीडर, डिस्प्ले। जब कोई ड्राइव बार-बार डिस्कनेक्ट होती है, कोई हब सब कुछ पावर नहीं दे पाता, या कोई केबल चुपचाप धीमा लिंक नेगोशिएट कर लेता है, तो कारण आमतौर पर दिखता नहीं। PlugScope हर डिवाइस की पावर खपत और नेगोशिएट की गई लिंक स्पीड दिखाता है।</p>
+      <ul>
+        <li>होस्ट कंट्रोलर, हब और डिवाइस समूहित और संक्षिप्त की जा सकने वाली USB टोपोलॉजी सूची में दिखते हैं।</li>
+        <li>रंग-कोडित पावर बजट मीटर (हरा, एम्बर, लाल) हर डिवाइस की खपत को उपलब्ध बजट के मुक़ाबले दिखाता है, साथ में mA में इस्तेमाल / बजट और प्रतिशत।</li>
+        <li>पावर अलर्ट बजट से अधिक हब और कम पावर वाले डिवाइस को डिस्कनेक्ट होने से पहले ही चिह्नित कर देते हैं।</li>
+        <li>डिग्रेडेड लिंक की पहचान ऐसा USB डिवाइस पकड़ती है जो अपनी सक्षम गति से कम पर लिंक हो (जैसे 20 Gb/s वाला SSD, जो 480 Mb/s पर लिंक है), और ऐसा Thunderbolt 3 या 4 डिवाइस जिसका लिंक 40 Gb/s से कम हो, ताकि आप केबल या पोर्ट जाँच सकें। धीमे लिंक वाला USB डिवाइस लगाने पर सूचना आती है।</li>
+        <li>डिस्कनेक्ट की जाँच कनेक्ट, डिस्कनेक्ट और लिंक-बदलाव का इतिहास रखती है, जिसमें दर्ज होता है कि बदलाव Mac के जागने के बाद दिखा या स्लीप के दौरान। जो डिवाइस एक घंटे में तीन या अधिक बार डिस्कनेक्ट होता है, उसके कार्ड पर चेतावनी और एक सूचना आती है।</li>
+        <li>साझा हब बैंडविड्थ हब के पीछे के डिवाइस के लिए वह हब लिंक दिखाती है जिसे वे साझा करते हैं और यह भी कि कितने अन्य डिवाइस उसे इस्तेमाल करते हैं, और डिस्क गतिविधि उसका ज़्यादातर हिस्सा भर दे तो चेतावनी देती है।</li>
+        <li>डिस्क थ्रूपुट स्टोरेज डिवाइस की रीड/राइट दरें दिखाता है, जो IOKit से सैंपल की जाती हैं, साथ में वैकल्पिक समय-ग्राफ़।</li>
+        <li>Thunderbolt / USB4 ब्योरे में हर बस की स्थिति, लिंक स्पीड, मोड (TB3/TB4/USB4), LC वर्शन, स्विच UID/वर्शन, और वेंडर/डिवाइस ID शामिल हैं।</li>
+        <li>डैशबोर्ड सारांश में डिवाइस की संख्या, कुल पावर खपत, सबसे तेज़ USB और Thunderbolt लिंक, और प्रकार के अनुसार ब्योरा दिखता है।</li>
+        <li>स्टोरेज ब्योरे में डिस्क, आकार, SMART स्थिति, पार्टिशन स्कीम और हर वॉल्यूम की जानकारी शामिल है।</li>
+        <li>डिवाइस पर उनकी भूमिका का टैग लगता है: स्टोरेज, ऑडियो, इनपुट, कैमरा, नेटवर्क और अन्य।</li>
+        <li>PlugScope मेन्यू बार में रहता है: बायाँ क्लिक पॉपओवर खोलता है और दायाँ क्लिक विकल्प दिखाता है। आप इसे खुला पिन कर सकते हैं, ग्राफ़ दिखा या छिपा सकते हैं, हब और बस दिखा सकते हैं, आइकन पर वैकल्पिक नारंगी या लाल बिंदु जोड़ सकते हैं, और लॉग इन पर खोल सकते हैं।</li>
+        <li>दाएँ क्लिक मेन्यू में रिपोर्ट एक्सपोर्ट करें टोपोलॉजी, पावर, डिग्रेडेड लिंक और हाल के इतिहास का स्नैपशॉट JSON या Markdown में सहेजता है।</li>
+        <li>PlugScope 22 भाषाओं में उपलब्ध है, जिनमें अरबी भी शामिल है, जो दाएँ से बाएँ पढ़ी जाती है।</li>
+      </ul>
+
+      <h3>गोपनीयता</h3>
+      <p>PlugScope डिवाइस की जानकारी स्थानीय रूप से system_profiler और IOKit के ज़रिए पढ़ता है। कुछ भी अपलोड नहीं होता, और कोई अकाउंट, विज्ञापन या ट्रैकर नहीं है।</p>
+
+      <h3>एक बार की खरीदारी</h3>
+      <p>PlugScope फ़ुल एक्सेस एक बार की खरीदारी है, कोई सब्सक्रिप्शन नहीं। यह फ़ैमिली शेयरिंग को सपोर्ट करता है।</p>
+
+      <h3>मेन्यू बार के लिए बना</h3>
+      <ul>
+        <li>macOS की नेटिव मेन्यू बार यूटिलिटी</li>
+        <li>सिस्टम की दिखावट के अनुसार हल्के और गहरे मोड में ढल जाता है</li>
+        <li>system_profiler और IOKit के ज़रिए स्थानीय रूप से पढ़ता है, कोई अकाउंट, विज्ञापन या ट्रैकिंग नहीं</li>
+        <li>पॉपओवर को खुला पिन करें, ग्राफ़ दिखाएँ या छिपाएँ, और लॉग इन पर खोलें</li>
+      </ul>
+      <p><small>नोट: macOS USB/Thunderbolt ट्रैफ़िक के लिए प्रति-डिवाइस बाइट काउंटर उपलब्ध नहीं कराता, इसलिए थ्रूपुट और हब बैंडविड्थ के आँकड़े डिस्क रीड/राइट गतिविधि दिखाते हैं, कच्चा बस ट्रैफ़िक नहीं।</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">सहायता</h2>
+      <p>मदद, बग रिपोर्ट या खरीदारी से जुड़े सवालों के लिए हमें ईमेल करें: <a href="#" data-email="contact|gitc.digital">ईमेल दिखाएँ</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

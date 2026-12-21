@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope per macOS: topologia USB e Thunderbolt nella barra dei menu</title>
+  <meta name="description" content="Mostra i dispositivi USB e Thunderbolt del tuo Mac nella barra dei menu, con budget di alimentazione, velocità di connessione, banda condivisa degli hub e throughput del disco in tempo reale. Segnala le connessioni degradate e i dispositivi che si disconnettono di continuo." />
+  <meta name="keywords" content="hub, dock, cavo, porta, alimentazione, velocità, unità, SSD, disco, dispositivi, USB4, SMART, barra dei menu" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/it/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/it/" />
+  <meta property="og:title" content="PlugScope per macOS: topologia USB e Thunderbolt nella barra dei menu" />
+  <meta property="og:description" content="Mostra i dispositivi USB e Thunderbolt del tuo Mac nella barra dei menu, con budget di alimentazione, velocità di connessione e throughput del disco in tempo reale." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="Icona dell'app PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="it_IT" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/it/" />
+  <meta name="twitter:title" content="PlugScope per macOS: topologia USB e Thunderbolt nella barra dei menu" />
+  <meta name="twitter:description" content="Mostra i dispositivi USB e Thunderbolt del tuo Mac nella barra dei menu, con budget di alimentazione, velocità di connessione e throughput del disco in tempo reale." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="Icona dell'app PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="Home di PlugScope">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Navigazione principale">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Menu</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"./","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="it"></div>
+      <button class="theme-toggle" aria-label="Cambia tema" title="Cambia tema"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="Icona dell'app PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope per macOS</h1>
+        <p class="product-lead">PlugScope mappa la topologia USB e Thunderbolt del tuo Mac (bus, hub, dispositivi e archiviazione collegata) dalla barra dei menu, con budget di alimentazione, velocità di connessione e throughput del disco in tempo reale.</p>
+
+        <ul class="product-highlights">
+          <li>Topologia USB e Thunderbolt in tempo reale nella barra dei menu</li>
+          <li>Indicatori del budget di alimentazione a colori, con avvisi di superamento</li>
+          <li>Rilevamento delle connessioni degradate da cavi e porte poco performanti</li>
+          <li>Diagnosi delle disconnessioni: una cronologia di connessioni, disconnessioni e cambi di connessione, con un avviso per un dispositivo che si disconnette di continuo</li>
+          <li>Banda condivisa degli hub per i dispositivi dietro ogni hub</li>
+          <li>Throughput di lettura/scrittura del disco con grafico nel tempo opzionale</li>
+          <li>Dettagli su bus, modalità e velocità di connessione Thunderbolt / USB4</li>
+          <li>22 lingue, incluso l'arabo, che si legge da destra a sinistra</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Gratis per 7 giorni, poi acquisto una tantum: PlugScope Accesso completo include tutte le funzionalità, senza abbonamento.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="Schermate di PlugScope per macOS">
+        <h2 class="product-shot-title">Schermate</h2>
+        <p class="product-shot-lead">Include schermate chiare e scure che seguono il tema del sito.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Schermata di macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/it/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/it/plugscope-overview-light.webp" alt="Panoramica della topologia USB e Thunderbolt su macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Topologia USB e Thunderbolt: ogni bus, hub e dispositivo.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Schermata di macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/it/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/it/plugscope-alerts-light.webp" alt="Avvisi di alimentazione e di connessione su macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Avvisi per gli hub oltre il budget e le connessioni degradate.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Schermata di macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/it/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/it/plugscope-thunderbolt-light.webp" alt="Dettagli del bus Thunderbolt e USB4 su macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Velocità di connessione, modalità e fabric Thunderbolt e USB4.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Schermata di macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/it/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/it/plugscope-history-light.webp" alt="Cronologia degli eventi Connesso, Disconnesso e Connessione cambiata su macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Connesso, disconnesso, connessione cambiata, con l'ora.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Funzionalità</h2>
+      <p>I Mac moderni fanno passare molte cose da poche porte: dock, SSD, interfacce audio, fotocamere, lettori di schede, monitor. Quando un'unità continua a disconnettersi, un hub non riesce ad alimentare tutto o un cavo negozia in silenzio una connessione più lenta, la causa di solito è invisibile. PlugScope mostra l'assorbimento e la velocità di connessione negoziata di ogni dispositivo.</p>
+      <ul>
+        <li>Host controller, hub e dispositivi compaiono in un elenco di topologia USB raggruppato e comprimibile.</li>
+        <li>Un indicatore del budget di alimentazione a colori (verde, ambra, rosso) mostra l'assorbimento di ogni dispositivo rispetto al budget disponibile, con mA usati / budget e percentuale.</li>
+        <li>Gli avvisi di alimentazione segnalano gli hub oltre il budget e i dispositivi con alimentazione insufficiente prima che causino disconnessioni.</li>
+        <li>Il rilevamento delle connessioni degradate individua un dispositivo USB connesso a una velocità inferiore a quella supportata (ad es. un SSD da 20 Gb/s connesso a 480 Mb/s) e un dispositivo Thunderbolt 3 o 4 connesso sotto i 40 Gb/s, così puoi controllare il cavo o la porta. Collegare un dispositivo USB lento invia una notifica.</li>
+        <li>La diagnosi delle disconnessioni tiene una cronologia di connessioni, disconnessioni e cambi di connessione che indica quando una modifica è stata rilevata dopo la riattivazione del Mac o durante lo stop. Un dispositivo che si disconnette tre o più volte in un'ora riceve un avviso sulla sua scheda e una notifica.</li>
+        <li>La banda condivisa degli hub mostra, per i dispositivi dietro un hub, la connessione dell'hub che condividono e quanti altri dispositivi la usano, e avvisa quando l'attività del disco ne occupa la maggior parte.</li>
+        <li>Il throughput del disco mostra le velocità di lettura/scrittura dei dispositivi di archiviazione, campionate da IOKit, con un grafico nel tempo opzionale.</li>
+        <li>I dettagli di Thunderbolt / USB4 comprendono stato per bus, velocità di connessione, modalità (TB3/TB4/USB4), versione LC, UID/versione dello switch e ID di fornitore/dispositivo.</li>
+        <li>Il riepilogo del dashboard mostra il numero di dispositivi, l'assorbimento totale, le connessioni USB e Thunderbolt più veloci e una suddivisione per tipo.</li>
+        <li>I dettagli di archiviazione includono disco, dimensione, stato SMART, schema di partizione e informazioni per volume.</li>
+        <li>I dispositivi sono etichettati per ruolo: unità, audio, input, fotocamera, rete e altro.</li>
+        <li>PlugScope vive nella barra dei menu: il clic sinistro apre il popover e il clic destro mostra le opzioni. Puoi fissarlo aperto, attivare o disattivare i grafici, mostrare hub e bus, aggiungere all'icona un punto di stato arancione o rosso opzionale e aprirlo al login.</li>
+        <li>Esporta report, nel menu del clic destro, salva un'istantanea di topologia, alimentazione, connessioni degradate e cronologia recente in JSON o Markdown.</li>
+        <li>PlugScope è disponibile in 22 lingue, incluso l'arabo, che si legge da destra a sinistra.</li>
+      </ul>
+
+      <h3>Privacy</h3>
+      <p>PlugScope legge le informazioni sui dispositivi in locale tramite system_profiler e IOKit. Non viene caricato nulla e non ci sono account, pubblicità né tracker.</p>
+
+      <h3>Acquisto una tantum</h3>
+      <p>PlugScope Accesso completo è un unico acquisto una tantum, senza abbonamento. Supporta In famiglia.</p>
+
+      <h3>Pensato per la barra dei menu</h3>
+      <ul>
+        <li>Utility nativa di macOS per la barra dei menu</li>
+        <li>Segue l'aspetto chiaro o scuro del sistema</li>
+        <li>Legge in locale tramite system_profiler e IOKit, senza account, senza pubblicità, senza tracciamento</li>
+        <li>Fissa il popover aperto, attiva o disattiva i grafici e aprilo al login</li>
+      </ul>
+      <p><small>Nota: macOS non espone contatori di byte per dispositivo per il traffico USB/Thunderbolt in sé, quindi i valori di throughput e di banda degli hub riflettono l'attività di lettura/scrittura del disco, non il traffico grezzo del bus.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Assistenza</h2>
+      <p>Per assistenza, segnalazioni di bug o domande sul tuo acquisto, scrivici via email: <a href="#" data-email="contact|gitc.digital">Mostra email</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

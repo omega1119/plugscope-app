@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sv" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope för macOS: USB- och Thunderbolt-topologi i menyraden</title>
+  <meta name="description" content="Visar Macens USB- och Thunderbolt-enheter i menyraden, med strömbudgetar, länkhastigheter, delad bandbredd i hubbar och diskgenomströmning i realtid. Flaggar försämrade länkar och enheter som ständigt kopplas från." />
+  <meta name="keywords" content="hubb, docka, kabel, ström, hastighet, disk, SSD, USB4, SMART, port, menyrad, enheter, Mac" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/sv/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/sv/" />
+  <meta property="og:title" content="PlugScope för macOS: USB- och Thunderbolt-topologi i menyraden" />
+  <meta property="og:description" content="Visar Macens USB- och Thunderbolt-enheter i menyraden, med strömbudgetar, länkhastigheter och diskgenomströmning i realtid." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="Appikon för PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="sv_SE" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/sv/" />
+  <meta name="twitter:title" content="PlugScope för macOS: USB- och Thunderbolt-topologi i menyraden" />
+  <meta name="twitter:description" content="Visar Macens USB- och Thunderbolt-enheter i menyraden, med strömbudgetar, länkhastigheter och diskgenomströmning i realtid." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="Appikon för PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope startsida">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Huvudnavigering">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Meny</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"./"}' data-active-lang="sv"></div>
+      <button class="theme-toggle" aria-label="Byt tema" title="Byt tema"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="Appikon för PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope för macOS</h1>
+        <p class="product-lead">PlugScope kartlägger USB- och Thunderbolt-topologin i din Mac (bussar, hubbar, enheter och ansluten lagring) från menyraden, med strömbudgetar, länkhastigheter och diskgenomströmning i realtid.</p>
+
+        <ul class="product-highlights">
+          <li>USB- och Thunderbolt-topologi i realtid i menyraden</li>
+          <li>Färgkodade strömbudgetmätare med varningar vid överskridande</li>
+          <li>Upptäckt av försämrade länkar orsakade av svaga kablar och portar</li>
+          <li>Frånkopplingsdiagnos: en historik över anslutningar, frånkopplingar och länkändringar, med en varning för en enhet som ständigt kopplas från</li>
+          <li>Delad bandbredd i hubbar för enheterna bakom varje hubb</li>
+          <li>Diskgenomströmning för läsning och skrivning med valfri graf över tid</li>
+          <li>Detaljer om Thunderbolt / USB4-buss, läge och länkhastighet</li>
+          <li>22 språk, inklusive arabiska, som läses från höger till vänster</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Gratis i 7 dagar, därefter engångsköp: PlugScope Full åtkomst innehåller alla funktioner, utan prenumeration.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="Skärmbilder av PlugScope för macOS">
+        <h2 class="product-shot-title">Skärmbilder</h2>
+        <p class="product-shot-lead">Med ljusa och mörka skärmbilder som följer webbplatsens tema.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Skärmbild av macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/sv/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/sv/plugscope-overview-light.webp" alt="Översikt över USB- och Thunderbolt-topologi i macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB- och Thunderbolt-topologi: varje buss, hubb och enhet.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Skärmbild av macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/sv/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/sv/plugscope-alerts-light.webp" alt="Ström- och länkvarningar i macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Varningar för hubbar över budget och försämrade länkar.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Skärmbild av macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/sv/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/sv/plugscope-thunderbolt-light.webp" alt="Detaljer om Thunderbolt- och USB4-buss i macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt- och USB4-länkhastighet, läge och fabric.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Skärmbild av macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/sv/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/sv/plugscope-history-light.webp" alt="Historik över anslutningar, frånkopplingar och ändrade länkar i macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Ansluten, frånkopplad, länk ändrad, med tidpunkt.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Funktioner</h2>
+      <p>Moderna Mac-datorer kör mycket över ett fåtal portar: dockor, SSD-enheter, ljudgränssnitt, kameror, kortläsare, skärmar. När en disk hela tiden kopplas från, en hubb inte kan driva allt eller en kabel i tysthet förhandlar fram en långsammare länk syns orsaken oftast inte. PlugScope visar varje enhets strömförbrukning och förhandlade länkhastighet.</p>
+      <ul>
+        <li>Värdstyrenheter, hubbar och enheter visas i en grupperad, hopfällbar USB-topologilista.</li>
+        <li>En färgkodad strömbudgetmätare (grön, bärnstensfärgad, röd) visar varje enhets förbrukning mot tillgänglig budget, med använt / budget i mA och procent.</li>
+        <li>Strömvarningar flaggar hubbar över budget och enheter med otillräcklig ström innan de orsakar frånkopplingar.</li>
+        <li>Upptäckt av försämrade länkar hittar en USB-enhet som är länkad med lägre hastighet än den klarar (t.ex. en SSD på 20 Gb/s som är länkad med 480 Mb/s) och en Thunderbolt 3- eller 4-enhet som är länkad med lägre hastighet än 40 Gb/s, så att du kan kontrollera kabeln eller porten. När du ansluter en långsam USB-enhet skickas en notis.</li>
+        <li>Frånkopplingsdiagnosen för en historik över anslutningar, frånkopplingar och länkändringar som noterar när en ändring sågs efter att din Mac väckts eller medan den låg i viloläge. En enhet som kopplas från tre gånger eller fler på en timme får en varning på sitt kort och en notis.</li>
+        <li>Delad bandbredd i hubbar visar för enheter bakom en hubb vilken hubblänk de delar och hur många andra enheter som använder den, och varnar när diskaktivitet fyller det mesta av den.</li>
+        <li>Diskgenomströmning visar läs- och skrivhastigheter för lagringsenheter, samplade via IOKit, med valfri graf över genomströmning över tid.</li>
+        <li>Thunderbolt / USB4-detaljerna omfattar status per buss, länkhastighet, läge (TB3/TB4/USB4), LC-version, switch-UID/version samt leverantörs-ID och enhets-ID.</li>
+        <li>Översiktssammanfattningen visar antal enheter, total strömförbrukning, snabbaste USB- och Thunderbolt-länkar och en uppdelning per typ.</li>
+        <li>Lagringsinformationen omfattar disk, storlek, SMART-status, partitionsschema och detaljer per volym.</li>
+        <li>Enheter märks efter roll: lagring, ljud, inmatning, kamera, nätverk med mera.</li>
+        <li>PlugScope finns i menyraden: vänsterklicka för popover-fönstret, högerklicka för alternativ. Du kan fästa det öppet, växla grafer, visa hubbar och bussar, lägga till en valfri orange eller röd statusprick på ikonen och starta det vid inloggning.</li>
+        <li>Exportera rapport i högerklicksmenyn sparar en ögonblicksbild av topologi, ström, försämrade länkar och den senaste historiken som JSON eller Markdown.</li>
+        <li>PlugScope finns på 22 språk, inklusive arabiska, som läses från höger till vänster.</li>
+      </ul>
+
+      <h3>Integritet</h3>
+      <p>PlugScope läser enhetsinformation lokalt via system_profiler och IOKit. Inget laddas upp, och det finns inga konton, annonser eller spårare.</p>
+
+      <h3>Engångsköp</h3>
+      <p>PlugScope Full åtkomst är ett engångsköp utan prenumeration. Det stöder Familjedelning.</p>
+
+      <h3>Byggd för menyraden</h3>
+      <ul>
+        <li>Inbyggt macOS-verktyg i menyraden</li>
+        <li>Följer systemets ljusa och mörka utseende</li>
+        <li>Läser lokalt via system_profiler och IOKit, utan konto, annonser eller spårning</li>
+        <li>Fäst popover-fönstret öppet, växla grafer och starta vid inloggning</li>
+      </ul>
+      <p><small>Obs: macOS tillhandahåller inga bytemätare per enhet för själva USB- och Thunderbolt-trafiken, så siffrorna för genomströmning och bandbredd i hubbar visar läs- och skrivaktivitet på disk, inte rå busstrafik.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Support</h2>
+      <p>Om du behöver hjälp, vill rapportera ett fel eller har frågor om ditt köp, mejla oss: <a href="#" data-email="contact|gitc.digital">Visa e-post</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="el" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlugScope για macOS: τοπολογία USB και Thunderbolt στη γραμμή μενού</title>
+  <meta name="description" content="Εμφανίζει τις συσκευές USB και Thunderbolt του Mac σας στη γραμμή μενού, με προϋπολογισμούς ισχύος, ταχύτητες ζεύξης, κοινόχρηστο εύρος ζώνης hub και ρυθμό μεταφοράς δίσκου σε πραγματικό χρόνο. Επισημαίνει υποβαθμισμένες ζεύξεις και συσκευές που αποσυνδέονται συνεχώς." />
+  <meta name="keywords" content="USB4, hub, dock, καλώδιο, δίσκος, θύρα, ισχύς, συσκευές, ταχύτητα" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/el/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/el/" />
+  <meta property="og:title" content="PlugScope για macOS: τοπολογία USB και Thunderbolt στη γραμμή μενού" />
+  <meta property="og:description" content="Εμφανίζει τις συσκευές USB και Thunderbolt του Mac σας στη γραμμή μενού, με προϋπολογισμούς ισχύος, ταχύτητες ζεύξης και ρυθμό μεταφοράς δίσκου σε πραγματικό χρόνο." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="Εικονίδιο της εφαρμογής PlugScope" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="el_GR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/el/" />
+  <meta name="twitter:title" content="PlugScope για macOS: τοπολογία USB και Thunderbolt στη γραμμή μενού" />
+  <meta name="twitter:description" content="Εμφανίζει τις συσκευές USB και Thunderbolt του Mac σας στη γραμμή μενού, με προϋπολογισμούς ισχύος, ταχύτητες ζεύξης και ρυθμό μεταφοράς δίσκου σε πραγματικό χρόνο." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="Εικονίδιο της εφαρμογής PlugScope" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="Αρχική σελίδα PlugScope">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="Κύρια πλοήγηση">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">Μενού</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"./","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="el"></div>
+      <button class="theme-toggle" aria-label="Εναλλαγή θέματος" title="Εναλλαγή θέματος"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="Εικονίδιο της εφαρμογής PlugScope" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>PlugScope για macOS</h1>
+        <p class="product-lead">Το PlugScope αποτυπώνει την τοπολογία USB και Thunderbolt του Mac σας (διαύλους, hub, συσκευές και συνδεδεμένη αποθήκευση) από τη γραμμή μενού, με προϋπολογισμούς ισχύος, ταχύτητες ζεύξης και ρυθμό μεταφοράς δίσκου σε πραγματικό χρόνο.</p>
+
+        <ul class="product-highlights">
+          <li>Τοπολογία USB και Thunderbolt σε πραγματικό χρόνο στη γραμμή μενού</li>
+          <li>Έγχρωμοι μετρητές προϋπολογισμού ισχύος με ειδοποιήσεις υπέρβασης</li>
+          <li>Εντοπισμός υποβαθμισμένων ζεύξεων από καλώδια και θύρες χαμηλής απόδοσης</li>
+          <li>Διάγνωση αποσυνδέσεων: ιστορικό συνδέσεων, αποσυνδέσεων και αλλαγών ζεύξης, με προειδοποίηση για συσκευή που αποσυνδέεται συνεχώς</li>
+          <li>Κοινόχρηστο εύρος ζώνης hub για τις συσκευές πίσω από κάθε hub</li>
+          <li>Ρυθμός ανάγνωσης/εγγραφής δίσκου με προαιρετικό γράφημα στον χρόνο</li>
+          <li>Λεπτομέρειες διαύλου, λειτουργίας και ταχύτητας ζεύξης Thunderbolt / USB4</li>
+          <li>22 γλώσσες, μεταξύ τους τα αραβικά, που διαβάζονται από δεξιά προς τα αριστερά</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">Δωρεάν για 7 ημέρες, μετά εφάπαξ αγορά: το PlugScope Πλήρης πρόσβαση περιλαμβάνει όλες τις λειτουργίες, χωρίς συνδρομή.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="Στιγμιότυπα οθόνης του PlugScope για macOS">
+        <h2 class="product-shot-title">Στιγμιότυπα οθόνης</h2>
+        <p class="product-shot-lead">Περιλαμβάνει φωτεινά και σκοτεινά στιγμιότυπα που ακολουθούν το θέμα του ιστότοπου.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Στιγμιότυπο οθόνης macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/el/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/el/plugscope-overview-light.webp" alt="Επισκόπηση τοπολογίας USB και Thunderbolt στο macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Τοπολογία USB και Thunderbolt: κάθε δίαυλος, hub και συσκευή.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Στιγμιότυπο οθόνης macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/el/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/el/plugscope-alerts-light.webp" alt="Ειδοποιήσεις ισχύος και ζεύξης στο macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Ειδοποιήσεις για hub που υπερβαίνουν τον προϋπολογισμό και υποβαθμισμένες ζεύξεις.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Στιγμιότυπο οθόνης macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/el/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/el/plugscope-thunderbolt-light.webp" alt="Λεπτομέρειες διαύλου Thunderbolt και USB4 στο macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Ταχύτητα ζεύξης, λειτουργία και fabric Thunderbolt και USB4.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="Στιγμιότυπο οθόνης macOS">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/el/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/el/plugscope-history-light.webp" alt="Ιστορικό συμβάντων σύνδεσης, αποσύνδεσης και αλλαγής ζεύξης στο macOS" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Συνδέσεις, αποσυνδέσεις, αλλαγές ζεύξης, με ώρα.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Λειτουργίες</h2>
+      <p>Τα σύγχρονα Mac περνούν πολλά πράγματα από λίγες θύρες: docks, SSD, διεπαφές ήχου, κάμερες, συσκευές ανάγνωσης καρτών, οθόνες. Όταν μια μονάδα αποσυνδέεται συνεχώς, ένα hub δεν μπορεί να τροφοδοτήσει τα πάντα ή ένα καλώδιο διαπραγματεύεται αθόρυβα πιο αργή ζεύξη, η αιτία συνήθως δεν φαίνεται. Το PlugScope δείχνει την κατανάλωση ισχύος και τη διαπραγματευμένη ταχύτητα ζεύξης κάθε συσκευής.</p>
+      <ul>
+        <li>Οι ελεγκτές κεντρικού υπολογιστή, τα hub και οι συσκευές εμφανίζονται σε ομαδοποιημένη λίστα τοπολογίας USB που συμπτύσσεται.</li>
+        <li>Ένας έγχρωμος μετρητής προϋπολογισμού ισχύος (πράσινο, κεχριμπαρί, κόκκινο) δείχνει την κατανάλωση κάθε συσκευής σε σχέση με τον διαθέσιμο προϋπολογισμό, με χρησιμοποιούμενα / προϋπολογισμός σε mA και ποσοστό.</li>
+        <li>Οι ειδοποιήσεις ισχύος επισημαίνουν τα hub που υπερβαίνουν τον προϋπολογισμό και τις συσκευές με ανεπαρκή τροφοδοσία πριν προκαλέσουν αποσυνδέσεις.</li>
+        <li>Ο εντοπισμός υποβαθμισμένης ζεύξης εντοπίζει μια συσκευή USB που συνδέεται κάτω από την ταχύτητα που υποστηρίζει (π.χ. ένα SSD 20 Gb/s με ζεύξη 480 Mb/s) και μια συσκευή Thunderbolt 3 ή 4 με ζεύξη κάτω από 40 Gb/s, ώστε να ελέγξετε το καλώδιο ή τη θύρα. Όταν συνδέετε μια αργή συσκευή USB, εμφανίζεται ειδοποίηση.</li>
+        <li>Η διάγνωση αποσυνδέσεων κρατά ιστορικό συνδέσεων, αποσυνδέσεων και αλλαγών ζεύξης που σημειώνει πότε εντοπίστηκε μια αλλαγή μετά την αφύπνιση του Mac ή κατά την αναστολή λειτουργίας του. Μια συσκευή που αποσυνδέεται τρεις ή περισσότερες φορές μέσα σε μία ώρα λαμβάνει προειδοποίηση στην κάρτα της και ειδοποίηση.</li>
+        <li>Το κοινόχρηστο εύρος ζώνης hub δείχνει, για τις συσκευές πίσω από ένα hub, τη ζεύξη του hub που μοιράζονται και πόσες άλλες συσκευές τη χρησιμοποιούν, και προειδοποιεί όταν η δραστηριότητα δίσκου γεμίζει το μεγαλύτερο μέρος της.</li>
+        <li>Ο ρυθμός μεταφοράς δίσκου δείχνει ρυθμούς ανάγνωσης/εγγραφής για συσκευές αποθήκευσης, με δειγματοληψία από το IOKit και προαιρετικό γράφημα στον χρόνο.</li>
+        <li>Οι λεπτομέρειες Thunderbolt / USB4 καλύπτουν την κατάσταση ανά δίαυλο, την ταχύτητα ζεύξης, τη λειτουργία (TB3/TB4/USB4), την έκδοση LC, το UID/έκδοση switch και τα αναγνωριστικά κατασκευαστή/συσκευής.</li>
+        <li>Η σύνοψη του πίνακα ελέγχου δείχνει το πλήθος συσκευών, τη συνολική κατανάλωση ισχύος, τις ταχύτερες ζεύξεις USB και Thunderbolt και ανάλυση ανά τύπο.</li>
+        <li>Οι λεπτομέρειες αποθήκευσης περιλαμβάνουν δίσκο, μέγεθος, κατάσταση SMART, σχήμα κατάτμησης και πληροφορίες ανά τόμο.</li>
+        <li>Οι συσκευές επισημαίνονται ανά ρόλο: αποθήκευση, ήχος, συσκευή εισόδου, κάμερα, δίκτυο και άλλα.</li>
+        <li>Το PlugScope ζει στη γραμμή μενού: το αριστερό κλικ ανοίγει το αναδυόμενο παράθυρο και το δεξί κλικ εμφανίζει επιλογές. Μπορείτε να το καρφιτσώσετε ανοιχτό, να εναλλάξετε τα γραφήματα, να εμφανίσετε hub και διαύλους, να προσθέσετε προαιρετική πορτοκαλί ή κόκκινη κουκκίδα κατάστασης στο εικονίδιο και να το ξεκινάτε κατά τη σύνδεση.</li>
+        <li>Η Εξαγωγή αναφοράς, στο μενού του δεξιού κλικ, αποθηκεύει ένα στιγμιότυπο της τοπολογίας, της ισχύος, των υποβαθμισμένων ζεύξεων και του πρόσφατου ιστορικού σε JSON ή Markdown.</li>
+        <li>Το PlugScope διατίθεται σε 22 γλώσσες, μεταξύ τους τα αραβικά, που διαβάζονται από δεξιά προς τα αριστερά.</li>
+      </ul>
+
+      <h3>Απόρρητο</h3>
+      <p>Το PlugScope διαβάζει πληροφορίες συσκευών τοπικά μέσω του system_profiler και του IOKit. Δεν γίνεται καμία αποστολή δεδομένων και δεν υπάρχουν λογαριασμοί, διαφημίσεις ή εργαλεία παρακολούθησης.</p>
+
+      <h3>Εφάπαξ αγορά</h3>
+      <p>Το PlugScope Πλήρης πρόσβαση είναι μία εφάπαξ αγορά, χωρίς συνδρομή. Υποστηρίζει την Οικογενειακή κοινή χρήση.</p>
+
+      <h3>Φτιαγμένο για τη γραμμή μενού</h3>
+      <ul>
+        <li>Εγγενές βοηθητικό πρόγραμμα γραμμής μενού για macOS</li>
+        <li>Ακολουθεί την ανοιχτή και σκοτεινή εμφάνιση του συστήματος</li>
+        <li>Διαβάζει τοπικά μέσω system_profiler και IOKit, χωρίς λογαριασμό, διαφημίσεις ή παρακολούθηση</li>
+        <li>Καρφιτσώστε το αναδυόμενο παράθυρο ανοιχτό, εναλλάξτε τα γραφήματα και ξεκινήστε το κατά τη σύνδεση</li>
+      </ul>
+      <p><small>Σημείωση: Το macOS δεν παρέχει μετρητές byte ανά συσκευή για την ίδια την κίνηση δεδομένων USB/Thunderbolt, για αυτό οι τιμές ρυθμού μεταφοράς και εύρους ζώνης hub αντικατοπτρίζουν τη δραστηριότητα ανάγνωσης/εγγραφής του δίσκου, όχι την ακατέργαστη κίνηση του διαύλου.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Υποστήριξη</h2>
+      <p>Για βοήθεια, αναφορές σφαλμάτων ή ερωτήσεις για την αγορά σας, στείλτε μας email: <a href="#" data-email="contact|gitc.digital">Εμφάνιση email</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>

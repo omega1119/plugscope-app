@@ -2,25 +2,24 @@
 <html lang="en" dir="ltr">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WMME265SQC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
 
     // Set default consent to denied
     gtag('consent', 'default', {
-      'analytics_storage': 'denied'
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
     });
-
-    gtag('js', new Date());
-    gtag('config', 'G-WMME265SQC');
   </script>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PlugScope for macOS: USB and Thunderbolt topology in the menu bar</title>
-  <meta name="description" content="Shows your Mac's USB and Thunderbolt devices in the menu bar, with power budgets, link speeds and live disk throughput. Flags degraded links and reads Thunderbolt / USB4 and SMART details." />
+  <meta name="description" content="Shows your Mac's USB and Thunderbolt devices in the menu bar, with power budgets, link speeds, shared hub bandwidth and live disk throughput. Flags degraded links and drives that keep dropping." />
   <meta name="keywords" content="USB, Thunderbolt, USB4, hub, dock, power, topology, SMART, throughput, device, cable, port, menu bar, storage, macOS, Mac" />
   <meta name="author" content="Greenwood IT Consultancy Ltd" />
   <meta name="robots" content="index, follow" />
@@ -29,8 +28,8 @@
   <meta name="ai:app_name" content="PlugScope" />
   <meta name="ai:platform" content="macOS" />
   <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
-  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info" />
-  <meta name="ai:use_cases" content="Diagnosing USB disconnects, spotting underpowered hubs, checking cable and port link speeds, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
 
   <link rel="canonical" href="https://plugscope.app/en/" />
 
@@ -52,8 +51,8 @@
   <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
   <meta name="twitter:image:alt" content="PlugScope app icon" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=3" />
-  <script defer src="../assets/js/main.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
 </head>
 <body data-cookie-consent>
   <header class="site-header" role="banner">
@@ -64,7 +63,7 @@
         <ul id="primary-menu" class="nav-list">
         </ul>
       </nav>
-      <div class="language-selector" data-languages='{"en":"./"}' data-active-lang="en"></div>
+      <div class="language-selector" data-languages='{"en":"./","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"../ko/","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="en"></div>
       <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme"></button>
     </div>
   </header>
@@ -84,70 +83,73 @@
           <li>Live USB &amp; Thunderbolt topology in your menu bar</li>
           <li>Colour-coded power budget meters with over-budget alerts</li>
           <li>Degraded-link detection for underperforming cables &amp; ports</li>
-          <li>Disk read/write throughput with an optional history graph</li>
+          <li>Drop diagnosis: a connect, disconnect and link-change history, with a warning for a device that keeps dropping</li>
+          <li>Shared hub bandwidth for the devices behind each hub</li>
+          <li>Disk read/write throughput with an optional graph over time</li>
           <li>Thunderbolt / USB4 bus, mode &amp; link-speed detail</li>
+          <li>22 languages, including Arabic, which reads right to left</li>
         </ul>
 
         <div class="product-cta">
           <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
         </div>
-        <p class="product-price-note">One-time purchase: PlugScope Full Access includes every feature, with no subscription.</p>
+        <p class="product-price-note">Free for 7 days, then a one-time purchase: PlugScope Full Access includes every feature, with no subscription.</p>
       </div>
 
       <div class="product-hero__shots" id="screenshots" aria-label="PlugScope macOS screenshots">
         <h2 class="product-shot-title">Screenshots</h2>
         <p class="product-shot-lead">Includes light and dark screenshots that follow the website theme.</p>
         <div class="screenshot-grid">
-          <figure class="device-shot device-shot--mac">
+          <figure class="device-shot">
             <div class="device-shot__stage" aria-label="macOS screenshot">
-              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" loading="lazy" />
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
               <div class="device-shot__screen">
                 <picture>
-                  <source srcset="../assets/images/screenshots/en-GB/plugscope-overview-mac-dark.png" data-theme="dark">
-                  <img src="../assets/images/screenshots/en-GB/plugscope-overview-mac-light.png" alt="USB and Thunderbolt topology overview on macOS" loading="lazy" />
+                  <source srcset="../assets/images/screenshots/en/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/en/plugscope-overview-light.webp" alt="USB and Thunderbolt topology overview on macOS" width="1280" height="832" loading="lazy" />
                 </picture>
               </div>
             </div>
             <figcaption>USB &amp; Thunderbolt topology: every bus, hub and device.</figcaption>
           </figure>
 
-          <figure class="device-shot device-shot--mac">
+          <figure class="device-shot">
             <div class="device-shot__stage" aria-label="macOS screenshot">
-              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" loading="lazy" />
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
               <div class="device-shot__screen">
                 <picture>
-                  <source srcset="../assets/images/screenshots/en-GB/plugscope-alerts-mac-dark.png" data-theme="dark">
-                  <img src="../assets/images/screenshots/en-GB/plugscope-alerts-mac-light.png" alt="Power and link alerts on macOS" loading="lazy" />
+                  <source srcset="../assets/images/screenshots/en/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/en/plugscope-alerts-light.webp" alt="Power and link alerts on macOS" width="1280" height="832" loading="lazy" />
                 </picture>
               </div>
             </div>
             <figcaption>Alerts for over-budget hubs and degraded links.</figcaption>
           </figure>
 
-          <figure class="device-shot device-shot--mac">
+          <figure class="device-shot">
             <div class="device-shot__stage" aria-label="macOS screenshot">
-              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" loading="lazy" />
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
               <div class="device-shot__screen">
                 <picture>
-                  <source srcset="../assets/images/screenshots/en-GB/plugscope-thunderbolt-mac-dark.png" data-theme="dark">
-                  <img src="../assets/images/screenshots/en-GB/plugscope-thunderbolt-mac-light.png" alt="Thunderbolt and USB4 bus detail on macOS" loading="lazy" />
+                  <source srcset="../assets/images/screenshots/en/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/en/plugscope-thunderbolt-light.webp" alt="Thunderbolt and USB4 bus detail on macOS" width="1280" height="832" loading="lazy" />
                 </picture>
               </div>
             </div>
             <figcaption>Thunderbolt &amp; USB4 link speed, mode and fabric.</figcaption>
           </figure>
 
-          <figure class="device-shot device-shot--mac">
+          <figure class="device-shot">
             <div class="device-shot__stage" aria-label="macOS screenshot">
-              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" loading="lazy" />
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
               <div class="device-shot__screen">
                 <picture>
-                  <source srcset="../assets/images/screenshots/en-GB/plugscope-paywall-mac-dark.png" data-theme="dark">
-                  <img src="../assets/images/screenshots/en-GB/plugscope-paywall-mac-light.png" alt="PlugScope Full Access one-time purchase on macOS" loading="lazy" />
+                  <source srcset="../assets/images/screenshots/en/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/en/plugscope-history-light.webp" alt="History of connect, disconnect and link change events on macOS" width="1280" height="832" loading="lazy" />
                 </picture>
               </div>
             </div>
-            <figcaption>Full Access is a one-time purchase and supports Family Sharing.</figcaption>
+            <figcaption>Connects, disconnects and link changes, each with a time.</figcaption>
           </figure>
         </div>
       </div>
@@ -158,22 +160,26 @@
       <p>A Mac's few ports often carry docks, SSDs, audio interfaces, cameras, card readers and displays. When a drive keeps dropping, a hub can't power everything or a cable quietly negotiates a slower link, the cause is usually invisible. PlugScope shows the power draw and negotiated link speed of each device.</p>
       <ul>
         <li>Host controllers, hubs and devices appear in a grouped, collapsible USB topology list.</li>
-        <li>A colour-coded power budget meter (green, yellow, red) shows each device's draw against the available budget, with used / budget mA and a percentage.</li>
+        <li>A colour-coded power budget meter (green, amber, red) shows each device's draw against the available budget, with used / budget mA and a percentage.</li>
         <li>Power alerts flag over-budget hubs and underpowered devices before they cause disconnects.</li>
-        <li>Degraded-link detection spots devices capable of a faster link than they actually negotiated (e.g. a 20 Gb/s SSD linked at 480 Mb/s), so you can check the cable or port.</li>
+        <li>Degraded-link detection spots a USB device linked below the speed it supports (e.g. a 20 Gb/s SSD linked at 480 Mb/s) and a Thunderbolt 3 or 4 device linked below 40 Gb/s, so you can check the cable or port. Plugging in a slow USB device posts a notification.</li>
+        <li>Drop diagnosis keeps a connect, disconnect and link-change history that notes when a change was seen after the Mac woke or while it slept. A device that disconnects three or more times in an hour gets a warning on its card and a notification.</li>
+        <li>Shared hub bandwidth shows, for devices behind a hub, the hub link they share and how many other devices use it, and warns when disk activity fills most of it.</li>
         <li>Disk throughput shows read/write rates for storage devices, sampled from IOKit, with an optional throughput-over-time graph.</li>
         <li>Thunderbolt / USB4 detail covers per-bus status, link speed, mode (TB3/TB4/USB4), LC version, switch UID/version, and vendor/device IDs.</li>
         <li>The dashboard summary shows device count, total power draw, the fastest USB and Thunderbolt links, and a per-type breakdown.</li>
         <li>Storage detail includes disk, size, SMART status, partition scheme, and per-volume information.</li>
         <li>Devices are tagged by role: storage, audio, input, camera, network and others.</li>
-        <li>PlugScope lives in the menu bar: left-click opens the popover and right-click shows options. You can pin it open, toggle graphs, show hubs and buses, and launch at login.</li>
+        <li>PlugScope lives in the menu bar: left-click opens the popover and right-click shows options. You can pin it open, toggle graphs, show hubs and buses, add an optional orange or red status dot to the icon, and launch at login.</li>
+        <li>Export report, in the right-click menu, saves a snapshot of the topology, power, degraded links and recent history as JSON or Markdown.</li>
+        <li>PlugScope is in 22 languages, including Arabic, which reads right to left.</li>
       </ul>
 
       <h3>Privacy</h3>
       <p>PlugScope reads device information locally via the system profiler and IOKit. Nothing is uploaded, and there are no accounts, ads, or trackers.</p>
 
       <h3>One-time purchase</h3>
-      <p>PlugScope Full Access is a single one-time purchase with no subscription. It supports Family Sharing.</p>
+      <p>PlugScope is free to use for 7 days. PlugScope Full Access is a single one-time purchase with no subscription. It supports Family Sharing.</p>
 
       <h3>Built for your menu bar</h3>
       <ul>
@@ -182,7 +188,12 @@
         <li>Reads locally via system profiler and IOKit, with no account, no ads, no tracking</li>
         <li>Pin the popover open, toggle graphs, and launch at login</li>
       </ul>
-      <p><small>Note: macOS exposes no per-device byte counters for USB/Thunderbolt traffic itself, so throughput reflects disk read/write activity, not raw bus traffic.</small></p>
+      <p><small>Note: macOS exposes no per-device byte counters for USB/Thunderbolt traffic itself, so throughput and shared hub bandwidth figures reflect disk read/write activity, not raw bus traffic.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Support</h2>
+      <p>For help, bug reports or questions about your purchase, email us: <a href="#" data-email="contact|gitc.digital">Reveal email</a></p>
     </section>
   </main>
 

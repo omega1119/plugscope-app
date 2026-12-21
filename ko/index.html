@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Set default consent to denied
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS용 PlugScope: 메뉴 막대에서 보는 USB 및 Thunderbolt 토폴로지</title>
+  <meta name="description" content="Mac의 USB 및 Thunderbolt 기기를 메뉴 막대에 표시하고, 전력 예산, 링크 속도, 허브 공유 대역폭, 실시간 디스크 처리량을 함께 보여 줍니다. 링크 속도 저하와 연결이 계속 끊기는 기기를 감지합니다." />
+  <meta name="keywords" content="썬더볼트, 케이블, 허브, 전력, 외장하드, 속도, SSD, USB4, 도킹, 포트, 맥, 기기, 디스크" />
+  <meta name="author" content="Greenwood IT Consultancy Ltd" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- AI/LLM Optimization -->
+  <meta name="ai:app_name" content="PlugScope" />
+  <meta name="ai:platform" content="macOS" />
+  <meta name="ai:category" content="Utilities, hardware diagnostics, menu-bar tools" />
+  <meta name="ai:primary_features" content="USB and Thunderbolt topology, power budget meters, over-budget and underpowered alerts, degraded-link detection, drop diagnosis with connect and disconnect history, shared hub bandwidth, disk throughput graph, Thunderbolt/USB4 bus detail, SMART storage info, report export as JSON or Markdown, 22 languages" />
+  <meta name="ai:use_cases" content="Diagnosing USB disconnects and finding out why a drive dropped overnight, spotting underpowered hubs, checking cable and port link speeds, seeing how much of a hub link its devices share, monitoring disk throughput, understanding dock and Thunderbolt topology" />
+
+  <link rel="canonical" href="https://plugscope.app/ko/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://plugscope.app/ko/" />
+  <meta property="og:title" content="macOS용 PlugScope: 메뉴 막대에서 보는 USB 및 Thunderbolt 토폴로지" />
+  <meta property="og:description" content="Mac의 USB 및 Thunderbolt 기기를 메뉴 막대에 표시하고, 전력 예산, 링크 속도, 실시간 디스크 처리량을 함께 보여 줍니다." />
+  <meta property="og:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta property="og:image:alt" content="PlugScope 앱 아이콘" />
+  <meta property="og:site_name" content="PlugScope" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:url" content="https://plugscope.app/ko/" />
+  <meta name="twitter:title" content="macOS용 PlugScope: 메뉴 막대에서 보는 USB 및 Thunderbolt 토폴로지" />
+  <meta name="twitter:description" content="Mac의 USB 및 Thunderbolt 기기를 메뉴 막대에 표시하고, 전력 예산, 링크 속도, 실시간 디스크 처리량을 함께 보여 줍니다." />
+  <meta name="twitter:image" content="https://plugscope.app/assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" />
+  <meta name="twitter:image:alt" content="PlugScope 앱 아이콘" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=6" />
+  <script defer src="../assets/js/main.js?v=4"></script>
+</head>
+<body data-cookie-consent>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="logo" href="./" aria-label="PlugScope 홈">PlugScope</a>
+      <nav class="nav" role="navigation" aria-label="기본 탐색">
+        <button class="nav-toggle" aria-controls="primary-menu" aria-expanded="false">메뉴</button>
+        <ul id="primary-menu" class="nav-list">
+        </ul>
+      </nav>
+      <div class="language-selector" data-languages='{"en":"../en/","de":"../de/","es":"../es/","fr":"../fr/","pl":"../pl/","ja":"../ja/","ko":"./","pt-br":"../pt-br/","pt-pt":"../pt-pt/","zh-hans":"../zh-hans/","zh-hant":"../zh-hant/","ar":"../ar/","bn":"../bn/","da":"../da/","el":"../el/","fi":"../fi/","hi":"../hi/","id":"../id/","it":"../it/","no":"../no/","pa":"../pa/","sv":"../sv/"}' data-active-lang="ko"></div>
+      <button class="theme-toggle" aria-label="테마 변경" title="테마 변경"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <div class="product-hero">
+      <div class="product-hero__copy">
+        <picture>
+          <source srcset="../assets/images/PlugScopeMacAppIcon-macOS-Dark-1024x1024@1x.png" data-theme="dark">
+          <img src="../assets/images/PlugScopeMacAppIcon-macOS-Default-1024x1024@1x.png" alt="PlugScope 앱 아이콘" width="128" height="128" class="product-hero__icon" />
+        </picture>
+
+        <h1>macOS용 PlugScope</h1>
+        <p class="product-lead">PlugScope는 Mac의 USB 및 Thunderbolt 토폴로지(버스, 허브, 기기, 연결된 저장 장치)를 메뉴 막대에서 보여 주며, 전력 예산, 링크 속도, 실시간 디스크 처리량도 함께 표시합니다.</p>
+
+        <ul class="product-highlights">
+          <li>메뉴 막대에서 실시간으로 보는 USB 및 Thunderbolt 토폴로지</li>
+          <li>색상으로 구분되는 전력 예산 미터와 예산 초과 경고</li>
+          <li>성능이 떨어지는 케이블과 포트로 인한 링크 속도 저하 감지</li>
+          <li>연결 끊김 진단: 연결, 연결 해제, 링크 변경 기록과 연결이 계속 끊기는 기기에 대한 경고</li>
+          <li>허브 뒤에 연결된 기기를 위한 허브 공유 대역폭</li>
+          <li>선택 사항인 시간별 그래프와 함께 보는 디스크 읽기/쓰기 처리량</li>
+          <li>Thunderbolt / USB4 버스, 모드, 링크 속도 세부 정보</li>
+          <li>22개 언어 지원, 오른쪽에서 왼쪽으로 읽는 아랍어 포함</li>
+        </ul>
+
+        <div class="product-cta">
+          <span class="store-badge store-badge--disabled" data-store="mac" data-store-product="PlugScope"></span>
+        </div>
+        <p class="product-price-note">7일 무료 이용 후 한 번만 구입: PlugScope 전체 액세스에는 모든 기능이 포함되며 구독은 없습니다.</p>
+      </div>
+
+      <div class="product-hero__shots" id="screenshots" aria-label="macOS용 PlugScope 스크린샷">
+        <h2 class="product-shot-title">스크린샷</h2>
+        <p class="product-shot-lead">웹사이트 테마에 맞춰 바뀌는 라이트 및 다크 스크린샷이 있습니다.</p>
+        <div class="screenshot-grid">
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 스크린샷">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ko/plugscope-overview-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ko/plugscope-overview-light.webp" alt="macOS의 USB 및 Thunderbolt 토폴로지 개요" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>USB 및 Thunderbolt 토폴로지: 모든 버스, 허브, 기기.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 스크린샷">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ko/plugscope-alerts-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ko/plugscope-alerts-light.webp" alt="macOS의 전력 및 링크 경고" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>예산을 초과한 허브와 링크 속도 저하에 대한 경고.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 스크린샷">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ko/plugscope-thunderbolt-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ko/plugscope-thunderbolt-light.webp" alt="macOS의 Thunderbolt 및 USB4 버스 세부 정보" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>Thunderbolt 및 USB4 링크 속도, 모드, 패브릭.</figcaption>
+          </figure>
+
+          <figure class="device-shot">
+            <div class="device-shot__stage" aria-label="macOS 스크린샷">
+              <img class="device-shot__bezel" src="../assets/images/Bezels/MacBook Air 13&quot; - 4th Gen - Midnight.png" alt="" width="3220" height="2100" loading="lazy" />
+              <div class="device-shot__screen">
+                <picture>
+                  <source srcset="../assets/images/screenshots/ko/plugscope-history-dark.webp" media="(prefers-color-scheme: dark)" data-theme="dark">
+                  <img src="../assets/images/screenshots/ko/plugscope-history-light.webp" alt="macOS의 연결, 연결 해제, 링크 변경 기록" width="1280" height="832" loading="lazy" />
+                </picture>
+              </div>
+            </div>
+            <figcaption>연결, 연결 해제, 링크 변경을 시각과 함께 기록.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="product-section" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">기능</h2>
+      <p>요즘 Mac은 몇 개 안 되는 포트로 많은 기기를 연결해 씁니다: 도킹 스테이션, SSD, 오디오 인터페이스, 카메라, 카드 리더, 디스플레이. 드라이브 연결이 계속 해제되거나, 허브가 모든 기기에 전력을 공급하지 못하거나, 케이블이 아무도 모르게 더 느린 링크로 협상되는 경우 원인은 대개 눈에 보이지 않습니다. PlugScope는 각 기기의 소비 전류와 협상된 링크 속도를 보여 줍니다.</p>
+      <ul>
+        <li>호스트 컨트롤러, 허브, 기기가 그룹별로 묶인, 접고 펼 수 있는 USB 토폴로지 목록에 표시됩니다.</li>
+        <li>색상으로 구분되는 전력 예산 미터(녹색, 호박색, 빨간색)가 각 기기의 소비 전류를 사용 가능한 예산과 비교해 보여 주며, 사용량 / 예산(mA)과 백분율도 함께 표시합니다.</li>
+        <li>전력 경고는 예산을 초과한 허브와 전력이 부족한 기기를 연결 해제가 일어나기 전에 표시합니다.</li>
+        <li>링크 속도 저하 감지는 지원 속도보다 낮게 링크된 USB 기기(예: 20 Gb/s SSD가 480 Mb/s로 링크된 경우)와 40 Gb/s보다 낮게 링크된 Thunderbolt 3 또는 4 기기를 찾아내므로 케이블이나 포트를 확인할 수 있습니다. 느린 USB 기기를 연결하면 알림이 표시됩니다.</li>
+        <li>연결 끊김 진단은 연결, 연결 해제, 링크 변경 기록을 남기며, 변경이 Mac이 잠자기에서 깨어난 뒤에 감지되었는지 잠자기 중에 감지되었는지도 함께 표시합니다. 기기가 1시간 안에 3번 이상 연결 해제되면 해당 카드에 경고가 표시되고 알림이 전송됩니다.</li>
+        <li>허브 공유 대역폭은 허브 뒤에 연결된 기기에 그 기기들이 공유하는 허브 링크와 이를 사용하는 다른 기기의 수를 표시하며, 디스크 활동이 대역폭 대부분을 차지하면 경고합니다.</li>
+        <li>디스크 처리량은 IOKit에서 샘플링한 저장 장치의 읽기/쓰기 속도를 보여 주며, 시간별 처리량 그래프는 선택 사항입니다.</li>
+        <li>Thunderbolt / USB4 세부 정보에는 버스별 상태, 링크 속도, 모드(TB3/TB4/USB4), LC 버전, 스위치 UID/버전, 공급업체/기기 ID가 포함됩니다.</li>
+        <li>대시보드 요약에는 기기 수, 총 소비 전류, 가장 빠른 USB 및 Thunderbolt 링크, 유형별 분류가 표시됩니다.</li>
+        <li>저장 장치 정보에는 디스크, 크기, SMART 상태, 파티션 방식, 볼륨별 세부 정보가 포함됩니다.</li>
+        <li>기기에는 역할별 태그가 붙습니다: 드라이브, 오디오, 입력, 카메라, 네트워크 등.</li>
+        <li>PlugScope는 메뉴 막대에서 동작합니다. 왼쪽 클릭은 팝오버, 오른쪽 클릭은 옵션을 엽니다. 열린 상태로 고정하고, 그래프를 켜고 끄고, 허브와 버스를 표시하고, 아이콘에 주황색 또는 빨간색 상태 점을 추가하고, 로그인 시 실행할 수 있습니다.</li>
+        <li>오른쪽 클릭 메뉴의 보고서 내보내기는 토폴로지, 전력, 링크 속도 저하, 최근 기록의 스냅샷을 JSON 또는 Markdown으로 저장합니다.</li>
+        <li>PlugScope는 오른쪽에서 왼쪽으로 읽는 아랍어를 포함해 22개 언어를 지원합니다.</li>
+      </ul>
+
+      <h3>개인정보 보호</h3>
+      <p>PlugScope는 system_profiler와 IOKit을 통해 기기 정보를 로컬에서 읽습니다. 업로드되는 정보는 없으며, 계정, 광고, 트래커도 없습니다.</p>
+
+      <h3>한 번만 구입</h3>
+      <p>PlugScope 전체 액세스는 구독 없이 한 번만 구입하는 상품입니다. 가족 공유를 지원합니다.</p>
+
+      <h3>메뉴 막대를 위해 제작</h3>
+      <ul>
+        <li>macOS 기본 메뉴 막대 유틸리티</li>
+        <li>시스템 모양에 맞춰 라이트 모드와 다크 모드를 따릅니다</li>
+        <li>system_profiler와 IOKit으로 로컬에서 읽으며 계정, 광고, 추적이 없습니다</li>
+        <li>팝오버를 열어 둔 채 고정하고, 그래프를 켜고 끄고, 로그인 시 실행</li>
+      </ul>
+      <p><small>참고: macOS는 USB/Thunderbolt 트래픽 자체에 대한 기기별 바이트 카운터를 제공하지 않으므로, 처리량과 허브 대역폭 수치는 원시 버스 트래픽이 아니라 디스크 읽기/쓰기 활동을 반영합니다.</small></p>
+    </section>
+
+    <section class="product-section" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">지원</h2>
+      <p>도움이 필요하거나 버그를 신고하거나 구입에 대해 문의하시려면 이메일을 보내 주세요: <a href="#" data-email="contact|gitc.digital">이메일 표시</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer-type="full"></footer>
+</body>
+</html>
